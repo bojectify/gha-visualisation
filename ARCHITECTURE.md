@@ -255,8 +255,12 @@ The desktop app uses **[gpui-kit](https://github.com/longbridge/gpui-kit)** (Lon
 
 **Risks:**
 
-- **One publisher:** every `gpui-pre` release was published by one crates.io account (the gpui-kit maintainer's).
-- **Possible patches:** not yet confirmed that the snapshots are unmodified upstream source (see open questions).
+- **One publisher:** every `gpui-pre` release was published by one crates.io account (the gpui-kit maintainer's), and so was `gpui-pre-reqwest`, which gpui-kit also pulls in.
+- **Packaging patches (checked for 0.3.14):** the snapshots are Zed's source plus a few labelled patches that let them build from crates.io under the gpui-kit name. There are no hidden changes. The differences from Zed that matter:
+  - On Linux, `wgpu` is the crates.io release (30.0.1), which is older than the git commit Zed pins.
+  - A few of Zed's exact `=` pins are relaxed. For example, we get `taffy` 0.15.1 where Zed uses 0.15.0.
+
+  Full record: [docs/audits/gpui-pre-0.3.14.md](docs/audits/gpui-pre-0.3.14.md). Repeat the audit at each upgrade.
 - **Upstream focus:** Zed declines GPUI changes it considers out of scope for the editor, so gpui-kit could drift toward a fork in future.
 - **API churn:** GPUI is pre-1.0, so each gpui-kit upgrade may include API changes.
 
@@ -266,7 +270,7 @@ The desktop app uses **[gpui-kit](https://github.com/longbridge/gpui-kit)** (Lon
 2. **Commit `Cargo.lock` and upgrade on purpose,** roughly monthly, not every weekly snapshot. Upgrade gpui-kit and its pinned GPUI together in one PR, with the Zed commit in the PR description.
 3. **Build the graph canvas on plain GPUI** (`canvas`, paths, elements), not gpui-kit widgets. Then the most important part of the app depends only on GPUI and survives a change of component library.
 4. **Keep gpui-kit use contained in `crates/desktop`.** `crates/core` never depends on GPUI or gpui-kit, so mobile and the core aren't affected.
-5. **Add dependency checks to CI:** `cargo-deny` for licences, advisories and allowed sources, and `cargo-vet` (or at least an audit when upgrading) for the single-publisher snapshot crates.
+5. **Add dependency checks to CI:** `cargo-deny` for licences, advisories and allowed sources, and `cargo-vet` (or at least an audit when upgrading) for the single-publisher snapshot crates. The audit steps are at the end of [docs/audits/gpui-pre-0.3.14.md](docs/audits/gpui-pre-0.3.14.md).
 
 ## Client platforms
 
@@ -413,7 +417,7 @@ flowchart TB
 - Should the relay forward the job's steps array to save client API calls, or send only the minimal event?
 - Do we want live logs from self-hosted runners (v2+)?
 - Which layout crate should the core use, or do we write the layered layout ourselves? It has to compile for mobile targets too.
-- Are the `gpui-pre` snapshots unmodified upstream? Diff a release (e.g. `0.3.14`) against `zed-industries/zed` at the commit it names (`f126950`) before relying on it.
 - Can gpui-kit's editor component work as a read-only log viewer (ANSI colours, 100k+ lines, folding), or do we build our own?
 - How should timeline estimates be calculated: median of the last N successful runs, or weighted towards recent runs? And how many runs before an estimate is shown?
-- How far back should the first sync go for a newly pinned workflow? This sets how quickly estimates and palette search become useful, and what it costs in API calls.- Who owns the IP if this is first built during a client engagement? Agree this before building on client time.
+- How far back should the first sync go for a newly pinned workflow? This sets how quickly estimates and palette search become useful, and what it costs in API calls.
+- Who owns the IP if this is first built during a client engagement? Agree this before building on client time.
