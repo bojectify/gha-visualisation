@@ -1,16 +1,16 @@
 # CI, shaped around the GitHub Free plan's $12/month Actions budget.
 # See issue #3 for the plan and budget reasoning.
 #
-#   check            hosted Linux     every PR + main     fmt, clippy, tests, core guard
-#   deny             hosted Linux     every PR + main     cargo-deny (licences, advisories, sources)
-#   desktop-macos    self-hosted Mac  every PR + main     build + test (skipped until MACOS_RUNNER is set)
-#   desktop-windows  hosted Windows   main, weekly, label build
-#   desktop-linux    hosted Linux     main, weekly, label build (release profile)
+#   check            hosted Linux     every PR + main           fmt, clippy, tests, core guard   (required)
+#   deny             hosted Linux     every PR + main           cargo-deny                       (required)
+#   desktop-macos    hosted macOS     weekly, label, manual     build + test
+#   desktop-windows  hosted Windows   main, weekly, label, manual build
+#   desktop-linux    hosted Linux     main, weekly, label, manual build (release profile)
 #
-# macOS runner selection (repo variable MACOS_RUNNER, or the manual-run input):
-#   unset        -> desktop-macos is skipped
-#   self-hosted  -> the maintainer's Mac (labels: self-hosted, macOS, ARM64, gha-mac)
-#   hosted       -> macos-latest (expensive: ~190 min/month on the Free plan)
+# "label" = the `ci:all-platforms` PR label. macOS is ~10x the price of Linux,
+# so it isn't built on every merge; day-to-day macOS coverage comes from local
+# development on a Mac. Nothing waits on the maintainer's laptop: the
+# self-hosted runner `gha-mac` is only used if picked in "Run workflow".
 
 name: CI
 
@@ -28,8 +28,8 @@ on:
       macos_runner:
         description: Where to run the macOS job
         type: choice
-        options: [self-hosted, hosted]
-        default: self-hosted
+        options: [hosted, self-hosted]
+        default: hosted
 
 permissions:
   contents: read
@@ -77,10 +77,15 @@ jobs:
 
   desktop-macos:
     name: desktop (macOS)
+    # Weekly schedule, manual runs, or PRs with the `ci:all-platforms` label
+    # (a `labeled` event only counts if it's that label being added).
     if: >-
-      github.event.action != 'labeled' &&
-      (inputs.macos_runner || vars.MACOS_RUNNER) != ''
-    runs-on: ${{ (inputs.macos_runner || vars.MACOS_RUNNER) == 'hosted' && 'macos-latest' || fromJSON('["self-hosted","macOS","ARM64","gha-mac"]') }}
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+       contains(github.event.pull_request.labels.*.name, 'ci:all-platforms') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:all-platforms'))
+    # Hosted unless "Run workflow" explicitly picks the self-hosted Mac.
+    runs-on: ${{ inputs.macos_runner == 'self-hosted' && fromJSON('["self-hosted","macOS","ARM64","gha-mac"]') || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
