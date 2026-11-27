@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------------------
+# Rust
+# ---------------------------------------------------------------------------
+
+# Build output (covers every workspace crate, incl. cargo-bundle output in
+# target/<profile>/bundle/)
+/target/
+**/target/
+debug/
+
+# rustfmt backup files
+**/*.rs.bk
+
+# MSVC debug symbols (Windows builds)
+*.pdb
+
+# cargo-mutants output
+mutants.out/
+mutants.out.old/
+
+# Profiling / coverage output
+*.profraw
+*.profdata
+flamegraph.svg
+perf.data*
+lcov.info
+tarpaulin-report.html
+/coverage/
+
+# NOTE: Cargo.lock is deliberately committed. This is an application
+# workspace, so builds must be reproducible.
+
+# ---------------------------------------------------------------------------
+# macOS packaging
+# ---------------------------------------------------------------------------
+
+*.dmg
+*.dSYM/
+
+# ---------------------------------------------------------------------------
+# macOS
+# ---------------------------------------------------------------------------
+
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Custom folder icons (the pattern is "Icon" followed by a carriage return,
+# appended below as a raw byte)
+Icon
