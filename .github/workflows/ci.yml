@@ -1,11 +1,11 @@
 # CI, shaped around the GitHub Free plan's $12/month Actions budget.
 # See issue #3 for the plan and budget reasoning.
 #
-#   check            hosted Linux     every PR + main           fmt, clippy, tests, core guard   (required)
-#   deny             hosted Linux     every PR + main           cargo-deny                       (required)
-#   desktop-macos    hosted macOS     weekly, label, manual     build + test
-#   desktop-windows  hosted Windows   main, weekly, label, manual build
-#   desktop-linux    hosted Linux     main, weekly, label, manual build (release profile)
+#   check            hosted Linux     every PR + main             fmt, clippy, tests, core guard
+#   deny             hosted Linux     every PR + main + weekly    cargo-deny (weekly catches new advisories)
+#   desktop-macos    hosted macOS     label, manual               build + test
+#   desktop-windows  hosted Windows   main, label, manual         build
+#   desktop-linux    hosted Linux     main, label, manual         build (release profile)
 #
 # "label" = the `ci:all-platforms` PR label. macOS is ~10x the price of Linux,
 # so it isn't built on every merge; day-to-day macOS coverage comes from local
@@ -22,7 +22,7 @@ on:
     branches: [main]
     paths-ignore: ["**.md", ".mcp.json"]
   schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC: full platform build
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC: cargo-deny only (new RustSec advisories)
   workflow_dispatch:
     inputs:
       macos_runner:
@@ -47,8 +47,8 @@ env:
 jobs:
   check:
     name: check (fmt, clippy, test)
-    # Re-runs triggered only by adding the platform label don't need to repeat this.
-    if: github.event.action != 'labeled'
+    # Not on label-only re-runs or the weekly schedule (code hasn't changed).
+    if: github.event.action != 'labeled' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -77,10 +77,10 @@ jobs:
 
   desktop-macos:
     name: desktop (macOS)
-    # Weekly schedule, manual runs, or PRs with the `ci:all-platforms` label
+    # Manual runs, or PRs with the `ci:all-platforms` label
     # (a `labeled` event only counts if it's that label being added).
     if: >-
-      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'pull_request' &&
        contains(github.event.pull_request.labels.*.name, 'ci:all-platforms') &&
        (github.event.action != 'labeled' || github.event.label.name == 'ci:all-platforms'))
@@ -101,10 +101,10 @@ jobs:
 
   desktop-windows:
     name: desktop (Windows)
-    # Non-PR events always build. On PRs: only with the `ci:all-platforms`
-    # label, and a `labeled` event only counts if it's that label being added.
+    # Pushes to main and manual runs always build. On PRs: only with the
+    # `ci:all-platforms` label (a `labeled` event only counts if it's that label).
     if: >-
-      github.event_name != 'pull_request' ||
+      github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
       (contains(github.event.pull_request.labels.*.name, 'ci:all-platforms') &&
        (github.event.action != 'labeled' || github.event.label.name == 'ci:all-platforms'))
     runs-on: windows-latest
@@ -116,10 +116,10 @@ jobs:
 
   desktop-linux:
     name: desktop (Linux, release)
-    # Non-PR events always build. On PRs: only with the `ci:all-platforms`
-    # label, and a `labeled` event only counts if it's that label being added.
+    # Pushes to main and manual runs always build. On PRs: only with the
+    # `ci:all-platforms` label (a `labeled` event only counts if it's that label).
     if: >-
-      github.event_name != 'pull_request' ||
+      github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
       (contains(github.event.pull_request.labels.*.name, 'ci:all-platforms') &&
        (github.event.action != 'labeled' || github.event.label.name == 'ci:all-platforms'))
     runs-on: ubuntu-latest
