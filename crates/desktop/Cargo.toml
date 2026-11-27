@@ -1,0 +1,16 @@
+[package]
+name = "gha-desktop"
+description = "GPUI desktop app (macOS, Windows, Linux)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "gha-visualisation"
+path = "src/main.rs"
+
+[dependencies]
+gha-core.workspace = true
+gpui-kit.workspace = true

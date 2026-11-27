@@ -249,7 +249,7 @@ The desktop app uses **[gpui-kit](https://github.com/longbridge/gpui-kit)** (Lon
 
 **What it depends on (checked Nov 2026):**
 
-- **Default backend: `gpui-pre`.** These are weekly snapshots of upstream Zed GPUI, published to crates.io with the Zed commit named in each release (for example `0.3.14` = `zed@f126950`, 2026-11-23). gpui-kit pins it exactly (`=0.3.14`), so it trails Zed's `main` by about a week at most.
+- **Default backend: `gpui-pre`.** These are weekly snapshots of upstream Zed GPUI, published to crates.io with the Zed commit named in each release (for example `0.3.14` = `zed@f126950`, 2026-11-23). gpui-kit pins it exactly (`=0.3.14`), so it trails Zed's `main` by about a week at most. **Current pin:** `gpui-kit = "=0.11.0"` in the root `Cargo.toml`, which resolves `gpui-pre` 0.3.14. (The gpui-kit README still shows older version numbers. Trust crates.io and `cargo tree`.)
 - **Optional backend: `gpui-fast`.** Longbridge's experimental, performance-focused **fork** of GPUI. It's opt-in through a feature flag.
 - **Why not the official `gpui` crate:** the one on crates.io is still 0.2.2 (Oct 2025), so it's far behind.
 
