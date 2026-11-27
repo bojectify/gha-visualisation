@@ -1,0 +1,13 @@
+[package]
+name = "gha-core"
+description = "UI-independent core: GitHub client, sync engine, relay client, workflow graph, layout and SQLite cache."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# Must never depend on GPUI, gpui-kit or any other UI crate: this crate is
+# shared with the iOS and Android apps through `gha-ffi`.
+# Enforced by scripts/check-core-deps.sh.
+[dependencies]
