@@ -1,12 +1,14 @@
 # CI, shaped around the GitHub Free plan's $12/month Actions budget.
 # See issue #3 for the plan and budget reasoning.
 #
-#   check            hosted Linux     every PR + main             fmt, clippy, tests, core guard
-#   deny             hosted Linux     every PR + main + weekly    cargo-deny (weekly catches new advisories)
+#   check            hosted Linux     PR, main, manual            fmt, clippy, tests, core guard
+#   deny             hosted Linux     PR, main, manual, weekly    cargo-deny (weekly catches new advisories)
 #   desktop-macos    hosted macOS     label, manual               build + test
 #   desktop-windows  hosted Windows   main, label, manual         build
 #   desktop-linux    hosted Linux     main, label, manual         build (release profile)
 #
+# "main" = push to main. "manual" = "Run workflow". Changes that only touch
+# docs (`*.md`) or `.mcp.json` skip CI entirely (paths-ignore).
 # "label" = the `ci:all-platforms` PR label. macOS is ~10x the price of Linux,
 # so it isn't built on every merge; day-to-day macOS coverage comes from local
 # development on a Mac. Nothing waits on the maintainer's laptop: the
