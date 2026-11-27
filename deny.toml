@@ -1,0 +1,45 @@
+# cargo-deny: https://embarkstudios.github.io/cargo-deny/
+# Run locally with `cargo deny check`. Runs in CI on every PR (issue #3).
+
+[graph]
+all-features = true
+
+[advisories]
+# Fail on known vulnerabilities and unmaintained/unsound crates (RustSec).
+yanked = "deny"
+ignore = []
+
+[licenses]
+# Permissive licences only. If a new dependency fails here, check its licence
+# before adding it to this list.
+allow = [
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "0BSD",
+  "Unicode-3.0",
+  "Unlicense",
+  "CC0-1.0",
+  "BSL-1.0",
+  # Weak, file-level copyleft: fine to use unmodified (cbindgen, dwrote, option-ext).
+  "MPL-2.0",
+]
+confidence-threshold = 0.9
+
+[bans]
+# GPUI's tree has many duplicate versions; report them but don't fail.
+multiple-versions = "warn"
+wildcards = "deny"
+# Workspace path dependencies (publish = false) are fine without a version.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

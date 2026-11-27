@@ -1,0 +1,127 @@
+# CI, shaped around the GitHub Free plan's $12/month Actions budget.
+# See issue #3 for the plan and budget reasoning.
+#
+#   check            hosted Linux     every PR + main     fmt, clippy, tests, core guard
+#   deny             hosted Linux     every PR + main     cargo-deny (licences, advisories, sources)
+#   desktop-macos    self-hosted Mac  every PR + main     build + test (skipped until MACOS_RUNNER is set)
+#   desktop-windows  hosted Windows   main, weekly, label build
+#   desktop-linux    hosted Linux     main, weekly, label build (release profile)
+#
+# macOS runner selection (repo variable MACOS_RUNNER, or the manual-run input):
+#   unset        -> desktop-macos is skipped
+#   self-hosted  -> the maintainer's Mac (labels: self-hosted, macOS, ARM64, gha-mac)
+#   hosted       -> macos-latest (expensive: ~190 min/month on the Free plan)
+
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths-ignore: ["**.md", ".mcp.json"]
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", ".mcp.json"]
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC: full platform build
+  workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: Where to run the macOS job
+        type: choice
+        options: [self-hosted, hosted]
+        default: self-hosted
+
+permissions:
+  contents: read
+
+concurrency:
+  # Label-triggered runs get their own group so adding `ci:all-platforms`
+  # doesn't cancel the PR's in-progress `check` run.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event.action == 'labeled' && 'label' || 'main' }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  check:
+    name: check (fmt, clippy, test)
+    # Re-runs triggered only by adding the platform label don't need to repeat this.
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Install Linux system packages
+        run: scripts/install-linux-deps.sh
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - name: Core has no UI dependencies
+        run: scripts/check-core-deps.sh
+
+  deny:
+    name: cargo-deny
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Config (incl. all-features) lives in deny.toml.
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check
+
+  desktop-macos:
+    name: desktop (macOS)
+    if: >-
+      github.event.action != 'labeled' &&
+      (inputs.macos_runner || vars.MACOS_RUNNER) != ''
+    runs-on: ${{ (inputs.macos_runner || vars.MACOS_RUNNER) == 'hosted' && 'macos-latest' || fromJSON('["self-hosted","macOS","ARM64","gha-mac"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      # Self-hosted: keep build output outside the checkout (which
+      # `actions/checkout` cleans), so the Mac acts as its own build cache.
+      - name: Persist build dir on self-hosted runner
+        if: runner.environment == 'self-hosted'
+        run: echo "CARGO_TARGET_DIR=$HOME/.cache/gha-viz-target" >> "$GITHUB_ENV"
+      - uses: Swatinem/rust-cache@v2
+        if: runner.environment == 'github-hosted'
+      - run: cargo build -p gha-desktop --locked
+      - run: cargo test --workspace --locked
+
+  desktop-windows:
+    name: desktop (Windows)
+    # Non-PR events always build. On PRs: only with the `ci:all-platforms`
+    # label, and a `labeled` event only counts if it's that label being added.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (contains(github.event.pull_request.labels.*.name, 'ci:all-platforms') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:all-platforms'))
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build -p gha-desktop --locked
+
+  desktop-linux:
+    name: desktop (Linux, release)
+    # Non-PR events always build. On PRs: only with the `ci:all-platforms`
+    # label, and a `labeled` event only counts if it's that label being added.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (contains(github.event.pull_request.labels.*.name, 'ci:all-platforms') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:all-platforms'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux system packages
+        run: scripts/install-linux-deps.sh
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build -p gha-desktop --release --locked
