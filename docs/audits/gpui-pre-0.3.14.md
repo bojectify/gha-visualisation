@@ -80,8 +80,19 @@ Also checked, because it has the same publisher and is in our build through `gpu
 
 ## How to repeat this at the next upgrade
 
-1. Download each `gpui-pre-*` `.crate` from `https://static.crates.io/crates/<name>/<name>-<version>.crate` and check its SHA-256 against `Cargo.lock`.
-2. Fetch the Zed commit named in each crate's `[package.metadata.gpui-pre] zed-rev`. A sparse checkout of `crates/gpui*`, `collections`, `refineable`, `http_client`, `scheduler`, `sum_tree`, `ztracing*` and the root `Cargo.toml` / `Cargo.lock` is enough.
-3. `diff -r` each crate against its Zed directory, leaving out `Cargo.toml`, `Cargo.toml.orig`, `Cargo.lock` and `.cargo_vcs_info.json`. Read every difference. Patched files should start with a `Modified for gpui-pre` comment.
-4. Compare dependencies semantically, not as text. Resolve `workspace = true` against Zed's root `Cargo.toml` and compare with the published `Cargo.toml`. The text diff of `Cargo.toml.orig` is mostly formatting noise.
-5. Do the same for any other crates published by the same account that are in our build (`cargo tree -i <crate> --target all`), such as `gpui-pre-reqwest`.
+Run the audit script after changing the gpui-kit pin and before merging:
+
+```sh
+python3 -I scripts/audit-gpui-pre.py > audit.md
+```
+
+It needs Python 3.12 or later and `git`, and takes under a minute. It:
+
+1. Downloads every `gpui-pre` crate in `Cargo.lock` from crates.io and checks it against the lockfile checksum.
+2. Fetches the Zed commit each crate names in `[package.metadata.gpui-pre] zed-rev` (a sparse checkout of just the crates needed).
+3. Compares every source file. Patched or added files must start with a `Modified for gpui-pre` comment, and vendored copies must match Zed's file exactly.
+4. Compares dependencies with Zed's after resolving `workspace = true`, and lists the versions we lock next to the ones Zed locks.
+
+It fails (exit 1) on a checksum mismatch or an unlabelled change. Everything else is listed for a person to read: every patch as a diff, every dependency change, and the locked versions. Compare the report with this one, then save the result as `docs/audits/gpui-pre-<version>.md`. Pass `--workdir DIR` to keep the downloads and Zed checkout for a closer look.
+
+Crates without `gpui-pre` metadata, such as `gpui-pre-reqwest`, are listed under "Check by hand". For those, diff the source against the fork commit named in the crate's description, as above.

@@ -260,7 +260,7 @@ The desktop app uses **[gpui-kit](https://github.com/longbridge/gpui-kit)** (Lon
   - On Linux, `wgpu` is the crates.io release (30.0.1), which is older than the git commit Zed pins.
   - A few of Zed's exact `=` pins are relaxed. For example, we get `taffy` 0.15.1 where Zed uses 0.15.0.
 
-  Full record: [docs/audits/gpui-pre-0.3.14.md](docs/audits/gpui-pre-0.3.14.md). Repeat the audit at each upgrade.
+  Full record: [docs/audits/gpui-pre-0.3.14.md](docs/audits/gpui-pre-0.3.14.md). `scripts/audit-gpui-pre.py` repeats the check at each upgrade.
 - **Upstream focus:** Zed declines GPUI changes it considers out of scope for the editor, so gpui-kit could drift toward a fork in future.
 - **API churn:** GPUI is pre-1.0, so each gpui-kit upgrade may include API changes.
 
@@ -270,7 +270,7 @@ The desktop app uses **[gpui-kit](https://github.com/longbridge/gpui-kit)** (Lon
 2. **Commit `Cargo.lock` and upgrade on purpose,** roughly monthly, not every weekly snapshot. Upgrade gpui-kit and its pinned GPUI together in one PR, with the Zed commit in the PR description.
 3. **Build the graph canvas on plain GPUI** (`canvas`, paths, elements), not gpui-kit widgets. Then the most important part of the app depends only on GPUI and survives a change of component library.
 4. **Keep gpui-kit use contained in `crates/desktop`.** `crates/core` never depends on GPUI or gpui-kit, so mobile and the core aren't affected.
-5. **Add dependency checks to CI:** `cargo-deny` for licences, advisories and allowed sources, and `cargo-vet` (or at least an audit when upgrading) for the single-publisher snapshot crates. The audit steps are at the end of [docs/audits/gpui-pre-0.3.14.md](docs/audits/gpui-pre-0.3.14.md).
+5. **Add dependency checks to CI:** `cargo-deny` for licences, advisories and allowed sources, and `cargo-vet` (or at least an audit when upgrading) for the single-publisher snapshot crates. Run `scripts/audit-gpui-pre.py` on every upgrade (see [docs/audits/gpui-pre-0.3.14.md](docs/audits/gpui-pre-0.3.14.md#how-to-repeat-this-at-the-next-upgrade)).
 
 ## Client platforms
 
