@@ -236,7 +236,11 @@ A Gantt-style view of one run, switched to from the graph with the **Graph · Ti
 - **Results** come back grouped, with the matched characters highlighted. Runs show their status and duration.
 - **Keys:** ↵ opens a result in the app. ⌘↵ opens it on GitHub.
 - **Commands stay read-only.** Open on GitHub, copy link, jump to the first failed job. Never re-run, cancel or approve.
-- **Search is local first.** Queries go to the SQLite FTS5 `search_index`, which is instant and costs no API calls. GitHub has no search for runs across repos, so a GitHub fallback is limited to repo names (`/user/installations/{id}/repositories`) and run numbers or SHAs in repos already known. Show a "Searching GitHub…" row while that runs.
+- **Search is local first, then GitHub (decided).** Local results come from the SQLite FTS5 `search_index` and appear instantly, at no API cost. For results that aren't cached, the palette also searches GitHub after a short pause in typing:
+  - While it runs, a **"Searching GitHub…"** row with a spinner sits at the end of the affected group(s).
+  - GitHub results merge into their groups as they arrive and are written to the local cache.
+  - GitHub has no search for runs across repos, so the GitHub search covers only repo names (`/user/installations/{id}/repositories`) and run numbers or SHAs in known repos. It uses ETags and the normal rate-limit budget.
+  - If it finds nothing, the row changes to "Nothing more on GitHub". If the budget is low or the relay is offline, it says why instead of failing silently.
 - **What's in the index:** every run the sync engine has seen. Older history only appears once the user has opened that repo or workflow.
 
 ### UI toolkit: gpui-kit
@@ -412,6 +416,4 @@ flowchart TB
 - Are the `gpui-pre` snapshots unmodified upstream? Diff a release (e.g. `0.3.14`) against `zed-industries/zed` at the commit it names (`f126950`) before relying on it.
 - Can gpui-kit's editor component work as a read-only log viewer (ANSI colours, 100k+ lines, folding), or do we build our own?
 - How should timeline estimates be calculated: median of the last N successful runs, or weighted towards recent runs? And how many runs before an estimate is shown?
-- How far back should the first sync go for a newly pinned workflow? This sets how quickly estimates and palette search become useful, and what it costs in API calls.
-- Command palette: when nothing local matches, should it show a "Searching GitHub…" state, or just say "not synced yet"?
-- Who owns the IP if this is first built during a client engagement? Agree this before building on client time.
+- How far back should the first sync go for a newly pinned workflow? This sets how quickly estimates and palette search become useful, and what it costs in API calls.- Who owns the IP if this is first built during a client engagement? Agree this before building on client time.
