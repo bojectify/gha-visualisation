@@ -1,0 +1,37 @@
+# Mock pipeline (#65), reusable: deploy to one environment, one brand at a time.
+# The brand matrix comes from the caller as JSON (a called workflow can't read
+# its caller's `needs`), so this is the "passed down" dynamic matrix.
+# Sleep-only; see mock-merge.yml and docs/mock-pipeline.md.
+
+name: Mock deploy
+
+on:
+  workflow_call:
+    inputs:
+      scale: { type: string, default: fixture }
+      randomise: { type: boolean, default: false }
+      fail: { type: string, default: "" }
+      environment: { type: string, required: true }
+      brands: { type: string, required: true, description: "JSON array of brands" }
+
+permissions: {}
+
+env:
+  SCALE: ${{ inputs.scale }}
+  RANDOMISE: ${{ inputs.randomise }}
+  FAIL: ${{ inputs.fail }}
+
+jobs:
+  deploy:
+    name: deploy (${{ matrix.brand }})
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: ${{ fromJSON(inputs.brands) }}
+    uses: ./.github/workflows/mock-_deploy-brand.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: ${{ inputs.environment }}
+      brand: ${{ matrix.brand }}
