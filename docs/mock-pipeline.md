@@ -102,11 +102,12 @@ Each job has a key (what `fail` matches) and a duration in units.
 User identities are replaced with `mock-user`. It needs a signed-in `gh`.
 
 ```bash
-python3 -I scripts/capture-fixture.py <run URL> --name merge-happy-path --covers "Environment approval gate,More than 100 jobs" --watch
+python3 -I scripts/capture-fixture.py <run URL> --name merge-happy-path --covers "approval-gate,over-100-jobs" --watch
 ```
 
 - `--watch`: start it while the run is going. It saves a snapshot of the jobs list each time it changes (`jobs/snapshots/`), then captures the finished run.
-- `--covers`: use the shape names from the "Shapes covered" table in the [design](superpowers/specs/2026-11-28-mock-pipeline-design.md#shapes-covered).
+- `--covers`: comma-separated labels for the shapes a fixture covers, recorded in `fixture.json`. Use these labels (the spec's shape names contain commas, so they can't be used directly):
+  `needs-fan-out-fan-in`, `static-matrix-include-exclude-comma`, `dynamic-matrix`, `matrix-name-expressions`, `jobs-without-name`, `nested-reusable-workflows`, `matrix-on-reusable-caller`, `cross-repo-reusable-workflow`, `approval-gate`, `skipped-job`, `skipped-reusable-caller`, `duplicate-job-names`, `workflow-run-chain`, `over-100-jobs`, `failed-attempt`, `cancelled-run`, `rerun-attempt`, `manual-dispatch-sha-in-run-name`.
 - `--force`: replace an existing fixture. `--name` must be a single directory name.
 - Redaction covers user objects, git names and emails, and `Co-authored-by:` / `Signed-off-by:` lines in commit messages. Other free text (approval comments, branch names) is kept.
 - Tests: `python3 -I -m unittest discover -s scripts/tests -v`.

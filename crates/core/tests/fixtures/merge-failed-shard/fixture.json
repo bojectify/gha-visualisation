@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/bojectify/gha-visualisation/actions/runs/46156492446",
+  "run_id": 46156492446,
+  "run_status": "completed",
+  "run_conclusion": "failure",
+  "captured_at": "2026-11-28T14:51:49Z",
+  "covers": [
+    "failed-attempt",
+    "needs-fan-out-fan-in",
+    "nested-reusable-workflows"
+  ],
+  "redacted": true
+}

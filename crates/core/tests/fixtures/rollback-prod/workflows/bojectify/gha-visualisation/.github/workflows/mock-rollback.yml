@@ -1,0 +1,80 @@
+# Mock manual rollback (#65): roll one environment back to an earlier version,
+# started by hand. Sleep-only; see docs/mock-pipeline.md.
+#
+# The version to roll back to is the `sha` input, shown in the run name. A
+# manual run's head_sha is just the branch it was started from, and the runs
+# API doesn't return inputs, so the run name is where GHA Visualisation can
+# read the target from (#41). `rollback` names the environment, so rolling
+# back preprod or prod waits for approval like a deploy does.
+
+name: Mock rollback
+run-name: Rollback ${{ inputs.environment }} → ${{ inputs.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment to roll back"
+        type: choice
+        options: [develop, staging, preprod, prod]
+      sha:
+        description: "Commit SHA of the version to roll back to"
+        type: string
+        required: true
+      scale:
+        description: "fixture (1 s per unit) or demo (20 s per unit)"
+        type: choice
+        options: [fixture, demo]
+        default: fixture
+      randomise:
+        description: "Vary each duration by about ±50%"
+        type: boolean
+        default: false
+      fail:
+        description: "Comma-separated job keys to fail on attempt 1 (e.g. rollback/prod/aurora)"
+        type: string
+        default: ""
+
+permissions: {}
+
+env:
+  SCALE: ${{ inputs.scale }}
+  RANDOMISE: ${{ inputs.randomise }}
+  FAIL: ${{ inputs.fail }}
+
+jobs:
+  rollback:
+    name: rollback (${{ matrix.brand }})
+    runs-on: ubuntu-latest
+    environment: mock-${{ inputs.environment }}
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [aurora, basalt, cobalt]
+    env: { KEY: "rollback/${{ inputs.environment }}/${{ matrix.brand }}", UNITS: 3 }
+    steps:
+      - &sleep
+        name: Run
+        shell: bash
+        run: |
+          case "$SCALE" in demo) per=20 ;; *) per=1 ;; esac
+          secs=$(( UNITS * per ))
+          if [ "$RANDOMISE" = "true" ]; then secs=$(( secs * (50 + RANDOM % 101) / 100 )); fi
+          echo "mock job $KEY: sleeping ${secs}s"
+          sleep "$secs"
+          if [ "$GITHUB_RUN_ATTEMPT" = "1" ] && [[ ",${FAIL// /}," == *",$KEY,"* ]]; then
+            echo "::error::mock job $KEY failed on request (fail input)"
+            exit 1
+          fi
+
+  verify:
+    name: verify (${{ matrix.brand }})
+    needs: rollback
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [aurora, basalt, cobalt]
+    env: { KEY: "rollback-verify/${{ inputs.environment }}/${{ matrix.brand }}", UNITS: 1 }
+    steps:
+      - *sleep

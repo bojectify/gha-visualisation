@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/bojectify/gha-visualisation/actions/runs/46156467562",
+  "run_id": 46156467562,
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "captured_at": "2026-11-28T15:00:35Z",
+  "covers": [
+    "needs-fan-out-fan-in",
+    "static-matrix-include-exclude-comma",
+    "dynamic-matrix",
+    "matrix-name-expressions",
+    "jobs-without-name",
+    "nested-reusable-workflows",
+    "matrix-on-reusable-caller",
+    "cross-repo-reusable-workflow",
+    "approval-gate",
+    "skipped-job",
+    "duplicate-job-names",
+    "over-100-jobs"
+  ],
+  "redacted": true
+}

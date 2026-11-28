@@ -1,0 +1,4728 @@
+{
+  "total_count": 91,
+  "jobs": [
+    {
+      "id": 141014296566,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rtn9g",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014296566",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014296566",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:17Z",
+      "started_at": "2026-11-28T14:48:27Z",
+      "completed_at": "2026-11-28T14:48:30Z",
+      "name": "Plan",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:27Z",
+          "completed_at": "2026-11-28T14:48:27Z"
+        },
+        {
+          "name": "Work out brands",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:27Z",
+          "completed_at": "2026-11-28T14:48:27Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:27Z",
+          "completed_at": "2026-11-28T14:48:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-28T14:48:28Z",
+          "completed_at": "2026-11-28T14:48:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014296566",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001448,
+      "runner_name": "GitHub Actions 1000001448",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014296796,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rto3A",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014296796",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014296796",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:17Z",
+      "started_at": "2026-11-28T14:48:27Z",
+      "completed_at": "2026-11-28T14:48:33Z",
+      "name": "lint",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:28Z",
+          "completed_at": "2026-11-28T14:48:28Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:28Z",
+          "completed_at": "2026-11-28T14:48:31Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:32Z",
+          "completed_at": "2026-11-28T14:48:32Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014296796",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001449,
+      "runner_name": "GitHub Actions 1000001449",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014296817,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rto8Q",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014296817",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014296817",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:17Z",
+      "started_at": "2026-11-28T14:48:28Z",
+      "completed_at": "2026-11-28T14:48:33Z",
+      "name": "typecheck",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:29Z",
+          "completed_at": "2026-11-28T14:48:29Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:29Z",
+          "completed_at": "2026-11-28T14:48:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:32Z",
+          "completed_at": "2026-11-28T14:48:32Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014296817",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001452,
+      "runner_name": "GitHub Actions 1000001452",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014296831,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rto_w",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014296831",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014296831",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:17Z",
+      "started_at": "2026-11-28T14:48:28Z",
+      "completed_at": "2026-11-28T14:48:36Z",
+      "name": "unit",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:29Z",
+          "completed_at": "2026-11-28T14:48:29Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:29Z",
+          "completed_at": "2026-11-28T14:48:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:34Z",
+          "completed_at": "2026-11-28T14:48:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014296831",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001451,
+      "runner_name": "GitHub Actions 1000001451",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014296838,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1RtpBg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014296838",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014296838",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:17Z",
+      "started_at": "2026-11-28T14:48:27Z",
+      "completed_at": "2026-11-28T14:48:31Z",
+      "name": "check-skip-labels",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:28Z",
+          "completed_at": "2026-11-28T14:48:28Z"
+        },
+        {
+          "name": "Read skip labels",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:28Z",
+          "completed_at": "2026-11-28T14:48:28Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:28Z",
+          "completed_at": "2026-11-28T14:48:29Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-28T14:48:29Z",
+          "completed_at": "2026-11-28T14:48:29Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014296838",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001450,
+      "runner_name": "GitHub Actions 1000001450",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351585,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw-4Q",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351585",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351585",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:32Z",
+      "completed_at": "2026-11-28T14:48:37Z",
+      "name": "Fetch dictionary keys (aurora)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:33Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:35Z",
+          "completed_at": "2026-11-28T14:48:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351585",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001457,
+      "runner_name": "GitHub Actions 1000001457",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351592,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw-6A",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351592",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351592",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:32Z",
+      "completed_at": "2026-11-28T14:48:37Z",
+      "name": "Fetch dictionary keys (basalt)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:33Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:35Z",
+          "completed_at": "2026-11-28T14:48:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351592",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001456,
+      "runner_name": "GitHub Actions 1000001456",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351666,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw_Mg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351666",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351666",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:32Z",
+      "completed_at": "2026-11-28T14:48:36Z",
+      "name": "Fetch dictionary keys (cobalt)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:32Z",
+          "completed_at": "2026-11-28T14:48:32Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:32Z",
+          "completed_at": "2026-11-28T14:48:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:34Z",
+          "completed_at": "2026-11-28T14:48:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351666",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001458,
+      "runner_name": "GitHub Actions 1000001458",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351722,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw_ag",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351722",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351722",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:32Z",
+      "completed_at": "2026-11-28T14:48:40Z",
+      "name": "Component tests / storybook (3/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:32Z",
+          "completed_at": "2026-11-28T14:48:32Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:32Z",
+          "completed_at": "2026-11-28T14:48:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:38Z",
+          "completed_at": "2026-11-28T14:48:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351722",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001461,
+      "runner_name": "GitHub Actions 1000001461",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351726,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw_bg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351726",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351726",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:32Z",
+      "completed_at": "2026-11-28T14:48:40Z",
+      "name": "Component tests / storybook (8/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:32Z",
+          "completed_at": "2026-11-28T14:48:32Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:32Z",
+          "completed_at": "2026-11-28T14:48:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:38Z",
+          "completed_at": "2026-11-28T14:48:38Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351726",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001460,
+      "runner_name": "GitHub Actions 1000001460",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351736,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw_eA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351736",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351736",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:32Z",
+      "completed_at": "2026-11-28T14:48:40Z",
+      "name": "Component tests / storybook (2/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:33Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:39Z",
+          "completed_at": "2026-11-28T14:48:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351736",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001459,
+      "runner_name": "GitHub Actions 1000001459",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351751,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw_hw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351751",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351751",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:33Z",
+      "completed_at": "2026-11-28T14:48:42Z",
+      "name": "Component tests / storybook (7/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:34Z",
+          "completed_at": "2026-11-28T14:48:34Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:34Z",
+          "completed_at": "2026-11-28T14:48:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:40Z",
+          "completed_at": "2026-11-28T14:48:40Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351751",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001464,
+      "runner_name": "GitHub Actions 1000001464",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351759,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw_jw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351759",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351759",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:32Z",
+      "completed_at": "2026-11-28T14:48:41Z",
+      "name": "Component tests / storybook (4/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:33Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:39Z",
+          "completed_at": "2026-11-28T14:48:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351759",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001462,
+      "runner_name": "GitHub Actions 1000001462",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351764,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw_lA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351764",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351764",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:34Z",
+      "completed_at": "2026-11-28T14:48:44Z",
+      "name": "Component tests / storybook (5/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:34Z",
+          "completed_at": "2026-11-28T14:48:34Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:34Z",
+          "completed_at": "2026-11-28T14:48:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:42Z",
+          "completed_at": "2026-11-28T14:48:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351764",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001465,
+      "runner_name": "GitHub Actions 1000001465",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351790,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw_rg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351790",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351790",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:34Z",
+      "completed_at": "2026-11-28T14:48:43Z",
+      "name": "Component tests / storybook (1/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:35Z",
+          "completed_at": "2026-11-28T14:48:35Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:35Z",
+          "completed_at": "2026-11-28T14:48:41Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:41Z",
+          "completed_at": "2026-11-28T14:48:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351790",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001466,
+      "runner_name": "GitHub Actions 1000001466",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014351818,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1Rw_yg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014351818",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014351818",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:30Z",
+      "started_at": "2026-11-28T14:48:32Z",
+      "completed_at": "2026-11-28T14:48:41Z",
+      "name": "Component tests / storybook (6/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:33Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:33Z",
+          "completed_at": "2026-11-28T14:48:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:39Z",
+          "completed_at": "2026-11-28T14:48:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014351818",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001463,
+      "runner_name": "GitHub Actions 1000001463",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014412542,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R0s_g",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014412542",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014412542",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:44Z",
+      "started_at": "2026-11-28T14:48:47Z",
+      "completed_at": "2026-11-28T14:48:52Z",
+      "name": "Deploy develop / deploy (basalt) / apply",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:48Z",
+          "completed_at": "2026-11-28T14:48:48Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:48Z",
+          "completed_at": "2026-11-28T14:48:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:51Z",
+          "completed_at": "2026-11-28T14:48:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014412542",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001495,
+      "runner_name": "GitHub Actions 1000001495",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014412577,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R0tIQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014412577",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014412577",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:44Z",
+      "started_at": "2026-11-28T14:48:47Z",
+      "completed_at": "2026-11-28T14:48:52Z",
+      "name": "Deploy develop / deploy (cobalt) / apply",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:48Z",
+          "completed_at": "2026-11-28T14:48:48Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:48Z",
+          "completed_at": "2026-11-28T14:48:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:51Z",
+          "completed_at": "2026-11-28T14:48:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014412577",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001496,
+      "runner_name": "GitHub Actions 1000001496",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014412758,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R0t1g",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014412758",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014412758",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:44Z",
+      "started_at": "2026-11-28T14:48:49Z",
+      "completed_at": "2026-11-28T14:48:54Z",
+      "name": "Deploy develop / deploy (aurora) / apply",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:48:49Z",
+          "completed_at": "2026-11-28T14:48:49Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:48:49Z",
+          "completed_at": "2026-11-28T14:48:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:48:52Z",
+          "completed_at": "2026-11-28T14:48:52Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014412758",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001500,
+      "runner_name": "GitHub Actions 1000001500",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014448504,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R25eA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014448504",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014448504",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:52Z",
+      "started_at": "2026-11-28T14:49:00Z",
+      "completed_at": "2026-11-28T14:49:04Z",
+      "name": "Deploy develop / deploy (basalt) / verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:01Z",
+          "completed_at": "2026-11-28T14:49:01Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:01Z",
+          "completed_at": "2026-11-28T14:49:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:02Z",
+          "completed_at": "2026-11-28T14:49:02Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014448504",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001523,
+      "runner_name": "GitHub Actions 1000001523",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014448838,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R26xg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014448838",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014448838",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:52Z",
+      "started_at": "2026-11-28T14:49:01Z",
+      "completed_at": "2026-11-28T14:49:06Z",
+      "name": "Deploy develop / deploy (cobalt) / verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:02Z",
+          "completed_at": "2026-11-28T14:49:02Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:02Z",
+          "completed_at": "2026-11-28T14:49:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:04Z",
+          "completed_at": "2026-11-28T14:49:04Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014448838",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001526,
+      "runner_name": "GitHub Actions 1000001526",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014455525,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R3U5Q",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014455525",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014455525",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:48:54Z",
+      "started_at": "2026-11-28T14:49:01Z",
+      "completed_at": "2026-11-28T14:49:05Z",
+      "name": "Deploy develop / deploy (aurora) / verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:02Z",
+          "completed_at": "2026-11-28T14:49:02Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:02Z",
+          "completed_at": "2026-11-28T14:49:03Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:03Z",
+          "completed_at": "2026-11-28T14:49:03Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014455525",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001528,
+      "runner_name": "GitHub Actions 1000001528",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510418,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6rUg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510418",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510418",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:16Z",
+      "completed_at": "2026-11-28T14:49:27Z",
+      "name": "Test develop / Load test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:17Z",
+          "completed_at": "2026-11-28T14:49:17Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:17Z",
+          "completed_at": "2026-11-28T14:49:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:25Z",
+          "completed_at": "2026-11-28T14:49:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510418",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001564,
+      "runner_name": "GitHub Actions 1000001564",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510486,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6rlg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510486",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510486",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:15Z",
+      "completed_at": "2026-11-28T14:49:19Z",
+      "name": "Test develop / lighthouse (cobalt, mobile, slow 4G)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:15Z",
+          "completed_at": "2026-11-28T14:49:15Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:15Z",
+          "completed_at": "2026-11-28T14:49:17Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:17Z",
+          "completed_at": "2026-11-28T14:49:17Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510486",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001562,
+      "runner_name": "GitHub Actions 1000001562",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510487,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6rlw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510487",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510487",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:15Z",
+      "completed_at": "2026-11-28T14:49:21Z",
+      "name": "Test develop / lighthouse (aurora, desktop)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:15Z",
+          "completed_at": "2026-11-28T14:49:15Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:15Z",
+          "completed_at": "2026-11-28T14:49:19Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:19Z",
+          "completed_at": "2026-11-28T14:49:19Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510487",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001558,
+      "runner_name": "GitHub Actions 1000001558",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510492,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6rnA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510492",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510492",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:20Z",
+      "completed_at": "2026-11-28T14:49:25Z",
+      "name": "Test develop / lighthouse (aurora, mobile, slow 4G)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:21Z",
+          "completed_at": "2026-11-28T14:49:21Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:21Z",
+          "completed_at": "2026-11-28T14:49:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:23Z",
+          "completed_at": "2026-11-28T14:49:23Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510492",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001571,
+      "runner_name": "GitHub Actions 1000001571",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510507,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6rqw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510507",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510507",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:21Z",
+      "completed_at": "2026-11-28T14:49:25Z",
+      "name": "Test develop / lighthouse (aurora, tablet)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:22Z",
+          "completed_at": "2026-11-28T14:49:22Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:22Z",
+          "completed_at": "2026-11-28T14:49:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:24Z",
+          "completed_at": "2026-11-28T14:49:24Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510507",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001577,
+      "runner_name": "GitHub Actions 1000001577",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510508,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6rrA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510508",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510508",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:17Z",
+      "completed_at": "2026-11-28T14:49:22Z",
+      "name": "Test develop / lighthouse (basalt, desktop)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:18Z",
+          "completed_at": "2026-11-28T14:49:18Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:18Z",
+          "completed_at": "2026-11-28T14:49:20Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:20Z",
+          "completed_at": "2026-11-28T14:49:20Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510508",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001566,
+      "runner_name": "GitHub Actions 1000001566",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510529,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6rwQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510529",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510529",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:22Z",
+      "completed_at": "2026-11-28T14:49:29Z",
+      "name": "Test develop / lighthouse (basalt, mobile, slow 4G)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:23Z",
+          "completed_at": "2026-11-28T14:49:23Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:23Z",
+          "completed_at": "2026-11-28T14:49:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:26Z",
+          "completed_at": "2026-11-28T14:49:27Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510529",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001575,
+      "runner_name": "GitHub Actions 1000001575",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510742,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6slg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510742",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510742",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:37Z",
+      "completed_at": "2026-11-28T14:49:45Z",
+      "name": "Test develop / e2e (cobalt) / e2e (cobalt, 1/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:37Z",
+          "completed_at": "2026-11-28T14:49:37Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:37Z",
+          "completed_at": "2026-11-28T14:49:43Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:43Z",
+          "completed_at": "2026-11-28T14:49:43Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510742",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001609,
+      "runner_name": "GitHub Actions 1000001609",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510765,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6srQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510765",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510765",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:35Z",
+      "completed_at": "2026-11-28T14:49:44Z",
+      "name": "Test develop / e2e (cobalt) / e2e (cobalt, 6/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:36Z",
+          "completed_at": "2026-11-28T14:49:36Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:36Z",
+          "completed_at": "2026-11-28T14:49:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:42Z",
+          "completed_at": "2026-11-28T14:49:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510765",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001605,
+      "runner_name": "GitHub Actions 1000001605",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510795,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6syw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510795",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510795",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:37Z",
+      "completed_at": "2026-11-28T14:49:45Z",
+      "name": "Test develop / e2e (cobalt) / e2e (cobalt, 4/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:37Z",
+          "completed_at": "2026-11-28T14:49:38Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:38Z",
+          "completed_at": "2026-11-28T14:49:44Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:44Z",
+          "completed_at": "2026-11-28T14:49:44Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510795",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001608,
+      "runner_name": "GitHub Actions 1000001608",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510801,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6s0Q",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510801",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510801",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:41Z",
+      "completed_at": "2026-11-28T14:49:50Z",
+      "name": "Test develop / e2e (cobalt) / e2e (cobalt, 5/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:42Z",
+          "completed_at": "2026-11-28T14:49:42Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:42Z",
+          "completed_at": "2026-11-28T14:49:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:48Z",
+          "completed_at": "2026-11-28T14:49:48Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510801",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001618,
+      "runner_name": "GitHub Actions 1000001618",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510824,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6s6A",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510824",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510824",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:40Z",
+      "completed_at": "2026-11-28T14:49:49Z",
+      "name": "Test develop / e2e (cobalt) / e2e (cobalt, 3/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:41Z",
+          "completed_at": "2026-11-28T14:49:41Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:41Z",
+          "completed_at": "2026-11-28T14:49:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:47Z",
+          "completed_at": "2026-11-28T14:49:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510824",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001616,
+      "runner_name": "GitHub Actions 1000001616",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510826,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6s6g",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510826",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510826",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:38Z",
+      "completed_at": "2026-11-28T14:49:47Z",
+      "name": "Test develop / e2e (cobalt) / e2e (cobalt, 2/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:39Z",
+          "completed_at": "2026-11-28T14:49:39Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:39Z",
+          "completed_at": "2026-11-28T14:49:45Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:45Z",
+          "completed_at": "2026-11-28T14:49:45Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510826",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001610,
+      "runner_name": "GitHub Actions 1000001610",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510863,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tDw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510863",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510863",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:42Z",
+      "completed_at": "2026-11-28T14:49:50Z",
+      "name": "Test develop / e2e (cobalt) / e2e (cobalt, 7/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:43Z",
+          "completed_at": "2026-11-28T14:49:43Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:43Z",
+          "completed_at": "2026-11-28T14:49:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:49Z",
+          "completed_at": "2026-11-28T14:49:49Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510863",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001622,
+      "runner_name": "GitHub Actions 1000001622",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510871,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tFw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510871",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510871",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:39Z",
+      "completed_at": "2026-11-28T14:49:48Z",
+      "name": "Test develop / e2e (aurora) / e2e (aurora, 1/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:40Z",
+          "completed_at": "2026-11-28T14:49:40Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:40Z",
+          "completed_at": "2026-11-28T14:49:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:46Z",
+          "completed_at": "2026-11-28T14:49:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510871",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001612,
+      "runner_name": "GitHub Actions 1000001612",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510908,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tPA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510908",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510908",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:39Z",
+      "completed_at": "2026-11-28T14:49:48Z",
+      "name": "Test develop / e2e (aurora) / e2e (aurora, 5/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:40Z",
+          "completed_at": "2026-11-28T14:49:40Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:40Z",
+          "completed_at": "2026-11-28T14:49:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:46Z",
+          "completed_at": "2026-11-28T14:49:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510908",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001611,
+      "runner_name": "GitHub Actions 1000001611",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510924,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tTA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510924",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510924",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:41Z",
+      "completed_at": "2026-11-28T14:49:49Z",
+      "name": "Test develop / e2e (cobalt) / e2e (cobalt, 8/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:41Z",
+          "completed_at": "2026-11-28T14:49:41Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:41Z",
+          "completed_at": "2026-11-28T14:49:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:48Z",
+          "completed_at": "2026-11-28T14:49:48Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510924",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001617,
+      "runner_name": "GitHub Actions 1000001617",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510932,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tVA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510932",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510932",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:42Z",
+      "completed_at": "2026-11-28T14:49:50Z",
+      "name": "Test develop / e2e (basalt) / e2e (basalt, 2/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:43Z",
+          "completed_at": "2026-11-28T14:49:43Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:43Z",
+          "completed_at": "2026-11-28T14:49:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:49Z",
+          "completed_at": "2026-11-28T14:49:49Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510932",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001620,
+      "runner_name": "GitHub Actions 1000001620",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510943,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tXw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510943",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510943",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:42Z",
+      "completed_at": "2026-11-28T14:49:50Z",
+      "name": "Test develop / e2e (basalt) / e2e (basalt, 5/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:42Z",
+          "completed_at": "2026-11-28T14:49:43Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:43Z",
+          "completed_at": "2026-11-28T14:49:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:49Z",
+          "completed_at": "2026-11-28T14:49:49Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510943",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001621,
+      "runner_name": "GitHub Actions 1000001621",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510944,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tYA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510944",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510944",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:41Z",
+      "completed_at": "2026-11-28T14:49:50Z",
+      "name": "Test develop / e2e (basalt) / e2e (basalt, 8/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:42Z",
+          "completed_at": "2026-11-28T14:49:42Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:42Z",
+          "completed_at": "2026-11-28T14:49:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:48Z",
+          "completed_at": "2026-11-28T14:49:48Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510944",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001619,
+      "runner_name": "GitHub Actions 1000001619",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510949,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tZQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510949",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510949",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:43Z",
+      "completed_at": "2026-11-28T14:49:52Z",
+      "name": "Test develop / e2e (aurora) / e2e (aurora, 6/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:44Z",
+          "completed_at": "2026-11-28T14:49:44Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:44Z",
+          "completed_at": "2026-11-28T14:49:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:50Z",
+          "completed_at": "2026-11-28T14:49:50Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510949",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001623,
+      "runner_name": "GitHub Actions 1000001623",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510955,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6taw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510955",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510955",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:39Z",
+      "completed_at": "2026-11-28T14:49:48Z",
+      "name": "Test develop / e2e (aurora) / e2e (aurora, 8/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:40Z",
+          "completed_at": "2026-11-28T14:49:40Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:40Z",
+          "completed_at": "2026-11-28T14:49:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:46Z",
+          "completed_at": "2026-11-28T14:49:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510955",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001614,
+      "runner_name": "GitHub Actions 1000001614",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510959,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tbw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510959",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510959",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:39Z",
+      "completed_at": "2026-11-28T14:49:47Z",
+      "name": "Test develop / e2e (aurora) / e2e (aurora, 4/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:40Z",
+          "completed_at": "2026-11-28T14:49:40Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:40Z",
+          "completed_at": "2026-11-28T14:49:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:46Z",
+          "completed_at": "2026-11-28T14:49:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510959",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001613,
+      "runner_name": "GitHub Actions 1000001613",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510961,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tcQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510961",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510961",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:46Z",
+      "completed_at": "2026-11-28T14:49:54Z",
+      "name": "Test develop / e2e (basalt) / e2e (basalt, 7/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:47Z",
+          "completed_at": "2026-11-28T14:49:47Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:47Z",
+          "completed_at": "2026-11-28T14:49:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:53Z",
+          "completed_at": "2026-11-28T14:49:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510961",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001629,
+      "runner_name": "GitHub Actions 1000001629",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510977,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tgQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510977",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510977",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:43Z",
+      "completed_at": "2026-11-28T14:49:51Z",
+      "name": "Test develop / e2e (aurora) / e2e (aurora, 3/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:43Z",
+          "completed_at": "2026-11-28T14:49:43Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:43Z",
+          "completed_at": "2026-11-28T14:49:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:50Z",
+          "completed_at": "2026-11-28T14:49:50Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510977",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001624,
+      "runner_name": "GitHub Actions 1000001624",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014510981,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6thQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014510981",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014510981",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:49Z",
+      "completed_at": "2026-11-28T14:49:58Z",
+      "name": "Test develop / e2e (basalt) / e2e (basalt, 6/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:50Z",
+          "completed_at": "2026-11-28T14:49:50Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:50Z",
+          "completed_at": "2026-11-28T14:49:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:56Z",
+          "completed_at": "2026-11-28T14:49:56Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014510981",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001632,
+      "runner_name": "GitHub Actions 1000001632",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014511002,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tmg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014511002",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014511002",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:48Z",
+      "completed_at": "2026-11-28T14:49:57Z",
+      "name": "Test develop / e2e (basalt) / e2e (basalt, 1/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:49Z",
+          "completed_at": "2026-11-28T14:49:49Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:49Z",
+          "completed_at": "2026-11-28T14:49:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:55Z",
+          "completed_at": "2026-11-28T14:49:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014511002",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001631,
+      "runner_name": "GitHub Actions 1000001631",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014511028,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6ttA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014511028",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014511028",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:49Z",
+      "completed_at": "2026-11-28T14:49:57Z",
+      "name": "Test develop / e2e (aurora) / e2e (aurora, 2/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:49Z",
+          "completed_at": "2026-11-28T14:49:49Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:49Z",
+          "completed_at": "2026-11-28T14:49:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:55Z",
+          "completed_at": "2026-11-28T14:49:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014511028",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001633,
+      "runner_name": "GitHub Actions 1000001633",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014511034,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tug",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014511034",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014511034",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:45Z",
+      "completed_at": "2026-11-28T14:49:54Z",
+      "name": "Test develop / e2e (aurora) / e2e (aurora, 7/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:46Z",
+          "completed_at": "2026-11-28T14:49:46Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:46Z",
+          "completed_at": "2026-11-28T14:49:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:52Z",
+          "completed_at": "2026-11-28T14:49:52Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014511034",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001627,
+      "runner_name": "GitHub Actions 1000001627",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014511044,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6txA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014511044",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014511044",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:46Z",
+      "completed_at": "2026-11-28T14:49:54Z",
+      "name": "Test develop / e2e (basalt) / e2e (basalt, 4/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:47Z",
+          "completed_at": "2026-11-28T14:49:47Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:47Z",
+          "completed_at": "2026-11-28T14:49:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:53Z",
+          "completed_at": "2026-11-28T14:49:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014511044",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001628,
+      "runner_name": "GitHub Actions 1000001628",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014511055,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1R6tzw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014511055",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014511055",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:06Z",
+      "started_at": "2026-11-28T14:49:46Z",
+      "completed_at": "2026-11-28T14:49:55Z",
+      "name": "Test develop / e2e (basalt) / e2e (basalt, 3/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:49:47Z",
+          "completed_at": "2026-11-28T14:49:47Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:49:47Z",
+          "completed_at": "2026-11-28T14:49:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:49:53Z",
+          "completed_at": "2026-11-28T14:49:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014511055",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001630,
+      "runner_name": "GitHub Actions 1000001630",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014731474,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SIK0g",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014731474",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014731474",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:58Z",
+      "started_at": "2026-11-28T14:50:03Z",
+      "completed_at": "2026-11-28T14:50:08Z",
+      "name": "Deploy staging / deploy (aurora) / apply",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:03Z",
+          "completed_at": "2026-11-28T14:50:04Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:04Z",
+          "completed_at": "2026-11-28T14:50:07Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:07Z",
+          "completed_at": "2026-11-28T14:50:07Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014731474",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001666,
+      "runner_name": "GitHub Actions 1000001666",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014731509,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SIK9Q",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014731509",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014731509",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:58Z",
+      "started_at": "2026-11-28T14:50:05Z",
+      "completed_at": "2026-11-28T14:50:11Z",
+      "name": "Deploy staging / deploy (basalt) / apply",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:06Z",
+          "completed_at": "2026-11-28T14:50:06Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:06Z",
+          "completed_at": "2026-11-28T14:50:09Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:09Z",
+          "completed_at": "2026-11-28T14:50:09Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014731509",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001671,
+      "runner_name": "GitHub Actions 1000001671",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014731534,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SILDg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014731534",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014731534",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:49:58Z",
+      "started_at": "2026-11-28T14:50:01Z",
+      "completed_at": "2026-11-28T14:50:07Z",
+      "name": "Deploy staging / deploy (cobalt) / apply",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:02Z",
+          "completed_at": "2026-11-28T14:50:02Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:02Z",
+          "completed_at": "2026-11-28T14:50:05Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:05Z",
+          "completed_at": "2026-11-28T14:50:05Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014731534",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001664,
+      "runner_name": "GitHub Actions 1000001664",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014771181,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SKl7Q",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014771181",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014771181",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:07Z",
+      "started_at": "2026-11-28T14:50:08Z",
+      "completed_at": "2026-11-28T14:50:12Z",
+      "name": "Deploy staging / deploy (cobalt) / verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:09Z",
+          "completed_at": "2026-11-28T14:50:09Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:09Z",
+          "completed_at": "2026-11-28T14:50:10Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:11Z",
+          "completed_at": "2026-11-28T14:50:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014771181",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001673,
+      "runner_name": "GitHub Actions 1000001673",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014776817,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SK78Q",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014776817",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014776817",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:08Z",
+      "started_at": "2026-11-28T14:50:09Z",
+      "completed_at": "2026-11-28T14:50:13Z",
+      "name": "Deploy staging / deploy (aurora) / verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:10Z",
+          "completed_at": "2026-11-28T14:50:10Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:10Z",
+          "completed_at": "2026-11-28T14:50:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:11Z",
+          "completed_at": "2026-11-28T14:50:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014776817",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001674,
+      "runner_name": "GitHub Actions 1000001674",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014789994,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SLvag",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014789994",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014789994",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:11Z",
+      "started_at": "2026-11-28T14:50:12Z",
+      "completed_at": "2026-11-28T14:50:16Z",
+      "name": "Deploy staging / deploy (basalt) / verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:13Z",
+          "completed_at": "2026-11-28T14:50:13Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:13Z",
+          "completed_at": "2026-11-28T14:50:14Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:14Z",
+          "completed_at": "2026-11-28T14:50:14Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014789994",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001676,
+      "runner_name": "GitHub Actions 1000001676",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014814792,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNQSA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014814792",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014814792",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:29Z",
+      "name": "Test staging / Load test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:27Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:27Z",
+          "completed_at": "2026-11-28T14:50:27Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014814792",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001678,
+      "runner_name": "GitHub Actions 1000001678",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014814844,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNQfA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014814844",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014814844",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:22Z",
+      "name": "Test staging / lighthouse (aurora, desktop)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:21Z",
+          "completed_at": "2026-11-28T14:50:21Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014814844",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001679,
+      "runner_name": "GitHub Actions 1000001679",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014814855,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNQhw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014814855",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014814855",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:23Z",
+      "name": "Test staging / lighthouse (cobalt, mobile, slow 4G)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:21Z",
+          "completed_at": "2026-11-28T14:50:22Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014814855",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001680,
+      "runner_name": "GitHub Actions 1000001680",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014814865,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNQkQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014814865",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014814865",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:23Z",
+      "name": "Test staging / lighthouse (basalt, mobile, slow 4G)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:21Z",
+          "completed_at": "2026-11-28T14:50:21Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014814865",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001681,
+      "runner_name": "GitHub Actions 1000001681",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014814880,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNQoA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014814880",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014814880",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:22Z",
+      "name": "Test staging / lighthouse (aurora, mobile, slow 4G)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:21Z",
+          "completed_at": "2026-11-28T14:50:21Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014814880",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001683,
+      "runner_name": "GitHub Actions 1000001683",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014814886,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNQpg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014814886",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014814886",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:22Z",
+      "name": "Test staging / lighthouse (aurora, tablet)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:21Z",
+          "completed_at": "2026-11-28T14:50:21Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014814886",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001684,
+      "runner_name": "GitHub Actions 1000001684",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014814890,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNQqg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014814890",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014814890",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:23Z",
+      "completed_at": "2026-11-28T14:50:28Z",
+      "name": "Test staging / lighthouse (basalt, desktop)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:24Z",
+          "completed_at": "2026-11-28T14:50:24Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:24Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:26Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014814890",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001682,
+      "runner_name": "GitHub Actions 1000001682",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815072,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRYA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815072",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815072",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:26Z",
+      "name": "Test staging / e2e (basalt) / e2e (basalt, 5/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815072",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001687,
+      "runner_name": "GitHub Actions 1000001687",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815086,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRbg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815086",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815086",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:26Z",
+      "name": "Test staging / e2e (basalt) / e2e (basalt, 2/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815086",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001685,
+      "runner_name": "GitHub Actions 1000001685",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815093,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRdQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815093",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815093",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:24Z",
+      "completed_at": "2026-11-28T14:50:32Z",
+      "name": "Test staging / e2e (basalt) / e2e (basalt, 1/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:31Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:31Z",
+          "completed_at": "2026-11-28T14:50:31Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815093",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001699,
+      "runner_name": "GitHub Actions 1000001699",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815127,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRlw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815127",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815127",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:24Z",
+      "completed_at": "2026-11-28T14:50:32Z",
+      "name": "Test staging / e2e (basalt) / e2e (basalt, 8/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:31Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:31Z",
+          "completed_at": "2026-11-28T14:50:31Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815127",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001700,
+      "runner_name": "GitHub Actions 1000001700",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815133,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRnQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815133",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815133",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:27Z",
+      "name": "Test staging / e2e (cobalt) / e2e (cobalt, 5/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:18Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:26Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815133",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001695,
+      "runner_name": "GitHub Actions 1000001695",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815134,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRng",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815134",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815134",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:27Z",
+      "completed_at": "2026-11-28T14:50:35Z",
+      "name": "Test staging / e2e (aurora) / e2e (aurora, 4/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:28Z",
+          "completed_at": "2026-11-28T14:50:28Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:28Z",
+          "completed_at": "2026-11-28T14:50:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:34Z",
+          "completed_at": "2026-11-28T14:50:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815134",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001705,
+      "runner_name": "GitHub Actions 1000001705",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815138,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRog",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815138",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815138",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:26Z",
+      "completed_at": "2026-11-28T14:50:36Z",
+      "name": "Test staging / e2e (basalt) / e2e (basalt, 6/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:27Z",
+          "completed_at": "2026-11-28T14:50:27Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:27Z",
+          "completed_at": "2026-11-28T14:50:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:34Z",
+          "completed_at": "2026-11-28T14:50:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815138",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001701,
+      "runner_name": "GitHub Actions 1000001701",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815140,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRpA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815140",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815140",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:24Z",
+      "completed_at": "2026-11-28T14:50:32Z",
+      "name": "Test staging / e2e (basalt) / e2e (basalt, 4/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:24Z",
+          "completed_at": "2026-11-28T14:50:24Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:24Z",
+          "completed_at": "2026-11-28T14:50:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:30Z",
+          "completed_at": "2026-11-28T14:50:30Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815140",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001698,
+      "runner_name": "GitHub Actions 1000001698",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815143,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRpw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815143",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815143",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:27Z",
+      "name": "Test staging / e2e (basalt) / e2e (basalt, 7/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:18Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:26Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815143",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001686,
+      "runner_name": "GitHub Actions 1000001686",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815148,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRrA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815148",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815148",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:27Z",
+      "name": "Test staging / e2e (cobalt) / e2e (cobalt, 2/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815148",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001693,
+      "runner_name": "GitHub Actions 1000001693",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815153,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRsQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815153",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815153",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:28Z",
+      "completed_at": "2026-11-28T14:50:36Z",
+      "name": "Test staging / e2e (cobalt) / e2e (cobalt, 3/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:28Z",
+          "completed_at": "2026-11-28T14:50:28Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:28Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:35Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815153",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001707,
+      "runner_name": "GitHub Actions 1000001707",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815157,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRtQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815157",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815157",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:27Z",
+      "name": "Test staging / e2e (aurora) / e2e (aurora, 1/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:18Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:26Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815157",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001689,
+      "runner_name": "GitHub Actions 1000001689",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815160,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRuA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815160",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815160",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:26Z",
+      "name": "Test staging / e2e (aurora) / e2e (aurora, 2/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815160",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001688,
+      "runner_name": "GitHub Actions 1000001688",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815161,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRuQ",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815161",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815161",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:27Z",
+      "name": "Test staging / e2e (aurora) / e2e (aurora, 5/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815161",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001692,
+      "runner_name": "GitHub Actions 1000001692",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815170,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRwg",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815170",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815170",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:28Z",
+      "name": "Test staging / e2e (cobalt) / e2e (cobalt, 8/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:26Z",
+          "completed_at": "2026-11-28T14:50:27Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815170",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001694,
+      "runner_name": "GitHub Actions 1000001694",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815180,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNRzA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815180",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815180",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:24Z",
+      "completed_at": "2026-11-28T14:50:34Z",
+      "name": "Test staging / e2e (cobalt) / e2e (cobalt, 6/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:32Z",
+          "completed_at": "2026-11-28T14:50:32Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815180",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001696,
+      "runner_name": "GitHub Actions 1000001696",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815192,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNR2A",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815192",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815192",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:26Z",
+      "name": "Test staging / e2e (aurora) / e2e (aurora, 6/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:19Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:19Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:25Z",
+          "completed_at": "2026-11-28T14:50:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815192",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001691,
+      "runner_name": "GitHub Actions 1000001691",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815197,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNR3Q",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815197",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815197",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:18Z",
+      "completed_at": "2026-11-28T14:50:26Z",
+      "name": "Test staging / e2e (aurora) / e2e (aurora, 8/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:18Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:18Z",
+          "completed_at": "2026-11-28T14:50:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:24Z",
+          "completed_at": "2026-11-28T14:50:24Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815197",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001690,
+      "runner_name": "GitHub Actions 1000001690",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815203,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNR4w",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815203",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815203",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:28Z",
+      "completed_at": "2026-11-28T14:50:37Z",
+      "name": "Test staging / e2e (cobalt) / e2e (cobalt, 7/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:29Z",
+          "completed_at": "2026-11-28T14:50:29Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:29Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:35Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815203",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001706,
+      "runner_name": "GitHub Actions 1000001706",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815215,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNR7w",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815215",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815215",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:23Z",
+      "completed_at": "2026-11-28T14:50:32Z",
+      "name": "Test staging / e2e (cobalt) / e2e (cobalt, 1/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:24Z",
+          "completed_at": "2026-11-28T14:50:24Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:24Z",
+          "completed_at": "2026-11-28T14:50:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:30Z",
+          "completed_at": "2026-11-28T14:50:30Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815215",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001697,
+      "runner_name": "GitHub Actions 1000001697",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815218,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNR8g",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815218",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815218",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:26Z",
+      "completed_at": "2026-11-28T14:50:34Z",
+      "name": "Test staging / e2e (aurora) / e2e (aurora, 3/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:26Z",
+          "completed_at": "2026-11-28T14:50:26Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:26Z",
+          "completed_at": "2026-11-28T14:50:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:32Z",
+          "completed_at": "2026-11-28T14:50:32Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815218",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001702,
+      "runner_name": "GitHub Actions 1000001702",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815227,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNR-w",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815227",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815227",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:28Z",
+      "completed_at": "2026-11-28T14:50:36Z",
+      "name": "Test staging / e2e (cobalt) / e2e (cobalt, 4/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:29Z",
+          "completed_at": "2026-11-28T14:50:29Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:29Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:35Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815227",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001708,
+      "runner_name": "GitHub Actions 1000001708",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815236,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNSBA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815236",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815236",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:28Z",
+      "completed_at": "2026-11-28T14:50:36Z",
+      "name": "Test staging / e2e (basalt) / e2e (basalt, 3/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:29Z",
+          "completed_at": "2026-11-28T14:50:29Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:29Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:35Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815236",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001709,
+      "runner_name": "GitHub Actions 1000001709",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014815243,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1SNSCw",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014815243",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014815243",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T14:50:16Z",
+      "started_at": "2026-11-28T14:50:28Z",
+      "completed_at": "2026-11-28T14:50:37Z",
+      "name": "Test staging / e2e (aurora) / e2e (aurora, 7/8)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-28T14:50:29Z",
+          "completed_at": "2026-11-28T14:50:29Z"
+        },
+        {
+          "name": "Run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-28T14:50:29Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-28T14:50:35Z",
+          "completed_at": "2026-11-28T14:50:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014815243",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001704,
+      "runner_name": "GitHub Actions 1000001704",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141014910024,
+      "run_id": 46156526629,
+      "workflow_name": "Mock merge 601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/runs/46156526629",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV-g7Ys8AAAAg1STESA",
+      "head_sha": "601cb91858f0ca62551b695e9744f5cdc635fc51",
+      "url": "https://api.github.com/repos/bojectify/gha-visualisation/actions/jobs/141014910024",
+      "html_url": "https://github.com/bojectify/gha-visualisation/actions/runs/46156526629/job/141014910024",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-11-28T14:50:37Z",
+      "started_at": "2026-11-28T14:50:37Z",
+      "completed_at": null,
+      "name": "Monitor staging / Monitor staging",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/bojectify/gha-visualisation/check-runs/141014910024",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

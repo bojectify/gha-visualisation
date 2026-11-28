@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/bojectify/gha-visualisation/actions/runs/46156492446",
+  "run_id": 46156492446,
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "captured_at": "2026-11-28T15:01:44Z",
+  "covers": [
+    "rerun-attempt",
+    "failed-attempt",
+    "approval-gate",
+    "over-100-jobs"
+  ],
+  "redacted": true
+}

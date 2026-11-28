@@ -1,0 +1,49 @@
+# Mock pipeline (#65), reusable: deploy one brand to one environment.
+# Only `apply` names the environment: it's the job that waits at an approval
+# gate and creates the deployment record.
+# Sleep-only; see mock-merge.yml and docs/mock-pipeline.md.
+
+name: Mock deploy brand
+
+on:
+  workflow_call:
+    inputs:
+      scale: { type: string, default: fixture }
+      randomise: { type: boolean, default: false }
+      fail: { type: string, default: "" }
+      environment: { type: string, required: true }
+      brand: { type: string, required: true }
+
+permissions: {}
+
+env:
+  SCALE: ${{ inputs.scale }}
+  RANDOMISE: ${{ inputs.randomise }}
+  FAIL: ${{ inputs.fail }}
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    environment: mock-${{ inputs.environment }}
+    env: { KEY: "apply/${{ inputs.environment }}/${{ inputs.brand }}", UNITS: 3 }
+    steps:
+      - &sleep
+        name: Run
+        shell: bash
+        run: |
+          case "$SCALE" in demo) per=20 ;; *) per=1 ;; esac
+          secs=$(( UNITS * per ))
+          if [ "$RANDOMISE" = "true" ]; then secs=$(( secs * (50 + RANDOM % 101) / 100 )); fi
+          echo "mock job $KEY: sleeping ${secs}s"
+          sleep "$secs"
+          if [ "$GITHUB_RUN_ATTEMPT" = "1" ] && [[ ",${FAIL// /}," == *",$KEY,"* ]]; then
+            echo "::error::mock job $KEY failed on request (fail input)"
+            exit 1
+          fi
+
+  verify:
+    needs: apply
+    runs-on: ubuntu-latest
+    env: { KEY: "verify/${{ inputs.environment }}/${{ inputs.brand }}", UNITS: 1 }
+    steps:
+      - *sleep
