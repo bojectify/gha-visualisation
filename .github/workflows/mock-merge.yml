@@ -1,18 +1,133 @@
-# Placeholder for the mock pipeline (#65). It exists so this workflow's name is
-# on the default branch, which GitHub requires before a workflow can be started
-# by hand (workflow_dispatch), including from a feature branch with
-# `gh workflow run --ref <branch>`. It will be replaced by the full sleep-only
-# mock pipeline described in docs/superpowers/specs/2026-11-28-mock-pipeline-design.md.
+# Mock merge pipeline (#65): a sleep-only stand-in for a large monorepo
+# deployment pipeline, used for GHA Visualisation's fixtures and demos.
+# Nothing is built, tested or deployed: every job sleeps for its "units"
+# (1 s each at scale=fixture, 20 s at scale=demo), then succeeds, unless its
+# key is listed in the `fail` input. How to run it and the list of job keys:
+# docs/mock-pipeline.md. Design: docs/superpowers/specs/2026-11-28-mock-pipeline-design.md.
+#
+# The same sleep step is repeated in every job (a YAML anchor within each
+# file; anchors can't cross files).
 
 name: Mock merge
+run-name: Mock merge ${{ github.sha }}
 
 on:
   workflow_dispatch:
+    inputs:
+      scale:
+        description: "fixture (1 s per unit) or demo (20 s per unit)"
+        type: choice
+        options: [fixture, demo]
+        default: fixture
+      randomise:
+        description: "Vary each duration by about ±50%"
+        type: boolean
+        default: false
+      fail:
+        description: "Comma-separated job keys to fail on attempt 1 (e.g. e2e/develop/basalt/3)"
+        type: string
+        default: ""
+      brands:
+        description: "Comma-separated brands (the dynamic matrix)"
+        type: string
+        default: aurora,basalt,cobalt
+      skip:
+        description: "Simulated skip labels: any of e2e, lighthouse, load"
+        type: string
+        default: ""
 
 permissions: {}
 
+env:
+  SCALE: ${{ inputs.scale }}
+  RANDOMISE: ${{ inputs.randomise }}
+  FAIL: ${{ inputs.fail }}
+
 jobs:
-  placeholder:
+  plan:
+    name: Plan
     runs-on: ubuntu-latest
+    outputs:
+      brands: ${{ steps.plan.outputs.brands }}
+    env: { KEY: plan, UNITS: 1, BRANDS: "${{ inputs.brands }}" }
     steps:
-      - run: echo "placeholder for #65"
+      - id: plan
+        name: Work out brands
+        shell: bash
+        run: |
+          brands=$(jq -cn --arg b "$BRANDS" '$b | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0))')
+          if [ "$brands" = "[]" ]; then
+            echo "::error::brands input is empty"
+            exit 1
+          fi
+          echo "brands=$brands" >> "$GITHUB_OUTPUT"
+      - &sleep
+        name: Run
+        shell: bash
+        run: |
+          case "$SCALE" in demo) per=20 ;; *) per=1 ;; esac
+          secs=$(( UNITS * per ))
+          if [ "$RANDOMISE" = "true" ]; then secs=$(( secs * (50 + RANDOM % 101) / 100 )); fi
+          echo "mock job $KEY: sleeping ${secs}s"
+          sleep "$secs"
+          if [ "$GITHUB_RUN_ATTEMPT" = "1" ] && [[ ",${FAIL// /}," == *",$KEY,"* ]]; then
+            echo "::error::mock job $KEY failed on request (fail input)"
+            exit 1
+          fi
+
+  check-skip-labels:
+    runs-on: ubuntu-latest
+    outputs:
+      e2e: ${{ steps.labels.outputs.e2e }}
+      lighthouse: ${{ steps.labels.outputs.lighthouse }}
+      load: ${{ steps.labels.outputs.load }}
+    env: { KEY: check-skip-labels, UNITS: 1, SKIP: "${{ inputs.skip }}" }
+    steps:
+      - id: labels
+        name: Read skip labels
+        shell: bash
+        run: |
+          for word in e2e lighthouse load; do
+            if [[ ",${SKIP// /}," == *",$word,"* ]]; then value=true; else value=false; fi
+            echo "$word=$value" >> "$GITHUB_OUTPUT"
+          done
+      - *sleep
+
+  dictionary:
+    name: Fetch dictionary keys (${{ matrix.brand }})
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: ${{ fromJSON(needs.plan.outputs.brands) }}
+    env: { KEY: "dictionary/${{ matrix.brand }}", UNITS: 2 }
+    steps:
+      - *sleep
+
+  lint:
+    runs-on: ubuntu-latest
+    env: { KEY: lint, UNITS: 3 }
+    steps:
+      - *sleep
+
+  typecheck:
+    runs-on: ubuntu-latest
+    env: { KEY: typecheck, UNITS: 3 }
+    steps:
+      - *sleep
+
+  unit:
+    runs-on: ubuntu-latest
+    env: { KEY: unit, UNITS: 5 }
+    steps:
+      - *sleep
+
+  component-tests:
+    name: Component tests
+    needs: plan
+    uses: ./.github/workflows/mock-_component-tests.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
