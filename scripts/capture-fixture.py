@@ -30,10 +30,18 @@ Exit status: 0 on success, 1 if a GitHub API call fails, 2 on a usage error
 (bad URL, or the fixture directory exists and --force wasn't given).
 """
 
+import argparse
 import copy
+import datetime
+import json
+import pathlib
 import re
+import shutil
+import subprocess
+import sys
+import time
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Callable, Protocol
 
 PLACEHOLDER_LOGIN = "mock-user"
 PLACEHOLDER_EMAIL = "mock-user@example.invalid"
@@ -108,3 +116,160 @@ def _redact_in_place(value: Any) -> None:
     elif isinstance(value, list):
         for child in value:
             _redact_in_place(child)
+
+
+class GhError(Exception):
+    """A `gh api` call failed."""
+
+
+class Api(Protocol):
+    def get(self, path: str) -> Any: ...
+
+    def get_pages(self, path: str) -> list[Any]: ...
+
+    def get_raw(self, path: str) -> bytes: ...
+
+
+class GhApi:
+    """Calls the GitHub REST API through the signed-in `gh` CLI."""
+
+    def _run(self, args: list[str]) -> bytes:
+        result = subprocess.run(["gh", "api", *args], capture_output=True)
+        if result.returncode != 0:
+            raise GhError(result.stderr.decode(errors="replace").strip())
+        return result.stdout
+
+    def get(self, path: str) -> Any:
+        return json.loads(self._run([path]))
+
+    def get_pages(self, path: str) -> list[Any]:
+        return json.loads(self._run(["--paginate", "--slurp", path]))
+
+    def get_raw(self, path: str) -> bytes:
+        return self._run(["-H", "Accept: application/vnd.github.raw", path])
+
+
+def make_api() -> Api:
+    return GhApi()
+
+
+def _run_path(ref: RunRef) -> str:
+    return f"repos/{ref.owner}/{ref.repo}/actions/runs/{ref.run_id}"
+
+
+def fetch_jobs(api: Api, ref: RunRef, attempt: int) -> dict:
+    """Every job of one attempt, all pages merged into one jobs-list document."""
+    pages = api.get_pages(f"{_run_path(ref)}/attempts/{attempt}/jobs?per_page=100")
+    jobs = [job for page in pages for job in page["jobs"]]
+    return {"total_count": pages[0]["total_count"] if pages else 0, "jobs": jobs}
+
+
+def _write_json(path: pathlib.Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def capture(
+    api: Api,
+    ref: RunRef,
+    out_dir: pathlib.Path,
+    *,
+    source_url: str,
+    covers: list[str],
+    captured_at: str,
+) -> None:
+    run = api.get(_run_path(ref))
+    _write_json(out_dir / "run.json", redact(run))
+    for attempt in range(1, run["run_attempt"] + 1):
+        _write_json(out_dir / f"jobs/attempt-{attempt}.json", redact(fetch_jobs(api, ref, attempt)))
+    _write_json(out_dir / "approvals.json", redact(api.get(f"{_run_path(ref)}/approvals")))
+    for wf in workflow_refs(run):
+        target = out_dir / wf.out_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(api.get_raw(f"repos/{wf.owner}/{wf.repo}/contents/{wf.path}?ref={wf.sha}"))
+    _write_json(
+        out_dir / "fixture.json",
+        {
+            "source": source_url,
+            "run_id": run["id"],
+            "run_status": run["status"],
+            "run_conclusion": run["conclusion"],
+            "captured_at": captured_at,
+            "covers": covers,
+            "redacted": True,
+        },
+    )
+
+
+def watch(
+    api: Api,
+    ref: RunRef,
+    out_dir: pathlib.Path,
+    *,
+    interval: float,
+    sleep: Callable[[float], None] = time.sleep,
+) -> int:
+    """Poll until the run completes, writing a jobs snapshot whenever it changes."""
+    written = 0
+    last = None
+    while True:
+        run = api.get(_run_path(ref))
+        doc = redact(fetch_jobs(api, ref, run["run_attempt"]))
+        if doc != last:
+            written += 1
+            _write_json(out_dir / f"jobs/snapshots/{written:04d}.json", doc)
+            last = doc
+        if run["status"] == "completed":
+            return written
+        sleep(interval)
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        description="Capture a GitHub Actions run as a fixture (see the module docstring)."
+    )
+    parser.add_argument("run_url", help="https://github.com/{owner}/{repo}/actions/runs/{id}")
+    parser.add_argument("--name", required=True, help="fixture directory name")
+    parser.add_argument("--covers", default="", help="comma-separated shapes this fixture covers")
+    parser.add_argument("--watch", action="store_true", help="snapshot the jobs list until the run completes")
+    parser.add_argument("--interval", type=float, default=5, help="seconds between --watch polls")
+    parser.add_argument("--out", default="crates/core/tests/fixtures", help="parent directory for fixtures")
+    parser.add_argument("--force", action="store_true", help="replace an existing fixture directory")
+    args = parser.parse_args(argv)
+
+    try:
+        ref = parse_run_url(args.run_url)
+    except ValueError as err:
+        print(f"error: {err}", file=sys.stderr)
+        return 2
+    out_dir = pathlib.Path(args.out) / args.name
+    if out_dir.exists():
+        if not args.force:
+            print(f"error: {out_dir} already exists (use --force to replace it)", file=sys.stderr)
+            return 2
+        shutil.rmtree(out_dir)
+
+    api = make_api()
+    covers = [c.strip() for c in args.covers.split(",") if c.strip()]
+    try:
+        if args.watch:
+            count = watch(api, ref, out_dir, interval=args.interval)
+            print(f"wrote {count} snapshot(s)", file=sys.stderr)
+        capture(
+            api,
+            ref,
+            out_dir,
+            source_url=args.run_url,
+            covers=covers,
+            captured_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        )
+    except GhError as err:
+        print(f"error: GitHub API call failed: {err}", file=sys.stderr)
+        print(f"partial output left in {out_dir} (re-run with --force)", file=sys.stderr)
+        return 1
+    print(f"captured {out_dir}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
