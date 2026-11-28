@@ -1,6 +1,6 @@
 # Mock pipeline for fixtures and demos (#65): design
 
-Status: ready for approval · 2026-11-28 · Issue [#65](https://github.com/bojectify/gha-visualisation/issues/65), epic [#13](https://github.com/bojectify/gha-visualisation/issues/13)
+Status: built (PR #70) · 2026-11-28 · **The fixtures part is superseded** by [the typed fixture builders design](2026-11-28-fixture-builders-design.md): two real captures plus builders, instead of eight committed captures · Issue [#65](https://github.com/bojectify/gha-visualisation/issues/65), epic [#13](https://github.com/bojectify/gha-visualisation/issues/13)
 
 ## Why
 
