@@ -388,7 +388,7 @@ flowchart TB
 
 | Mode | Who | How |
 |---|---|---|
-| **Client engagement** | One org on github.com | Register a private GitHub App on the client's org and deploy the Workers to their own Cloudflare account (or ours) |
+| **Single organisation** | One org on github.com | Register a private GitHub App on that org and deploy the Workers to its own Cloudflare account (or ours) |
 | **Free product (SaaS)** | Many orgs on github.com | One public GitHub App and one shared Cloudflare deployment |
 | **Self-hosted** | GitHub Enterprise Server customers | The relay packaged as a single container. The app manifest flow registers their own GitHub App in one click. The desktop app has a setting for which server to connect to |
 
@@ -420,4 +420,3 @@ flowchart TB
 - Can gpui-kit's editor component work as a read-only log viewer (ANSI colours, 100k+ lines, folding), or do we build our own?
 - How should timeline estimates be calculated: median of the last N successful runs, or weighted towards recent runs? And how many runs before an estimate is shown?
 - How far back should the first sync go for a newly pinned workflow? This sets how quickly estimates and palette search become useful, and what it costs in API calls.
-- Who owns the IP if this is first built during a client engagement? Agree this before building on client time.
