@@ -9,16 +9,16 @@ pub const APP_NAME: &str = "GHA Visualisation";
 
 /// Version of the core crate, for "About" screens and diagnostics.
 pub fn version() -> &'static str {
-    env!("CARGO_PKG_VERSION")
+  env!("CARGO_PKG_VERSION")
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+  use super::*;
 
-    #[test]
-    fn version_matches_cargo_manifest() {
-        assert_eq!(version(), env!("CARGO_PKG_VERSION"));
-        assert!(!version().is_empty());
-    }
+  #[test]
+  fn version_matches_cargo_manifest() {
+    assert_eq!(version(), env!("CARGO_PKG_VERSION"));
+    assert!(!version().is_empty());
+  }
 }

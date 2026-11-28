@@ -11,8 +11,7 @@
 # docs (`*.md`) or `.mcp.json` skip CI entirely (paths-ignore).
 # "label" = the `ci:all-platforms` PR label. macOS is ~10x the price of Linux,
 # so it isn't built on every merge; day-to-day macOS coverage comes from local
-# development on a Mac. Nothing waits on the maintainer's laptop: the
-# self-hosted runner `gha-mac` is only used if picked in "Run workflow".
+# development on a Mac. All jobs use GitHub-hosted runners.
 
 name: CI
 
@@ -26,12 +25,6 @@ on:
   schedule:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC: cargo-deny only (new RustSec advisories)
   workflow_dispatch:
-    inputs:
-      macos_runner:
-        description: Where to run the macOS job
-        type: choice
-        options: [hosted, self-hosted]
-        default: hosted
 
 permissions:
   contents: read
@@ -86,18 +79,11 @@ jobs:
       (github.event_name == 'pull_request' &&
        contains(github.event.pull_request.labels.*.name, 'ci:all-platforms') &&
        (github.event.action != 'labeled' || github.event.label.name == 'ci:all-platforms'))
-    # Hosted unless "Run workflow" explicitly picks the self-hosted Mac.
-    runs-on: ${{ inputs.macos_runner == 'self-hosted' && fromJSON('["self-hosted","macOS","ARM64","gha-mac"]') || 'macos-latest' }}
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
-      # Self-hosted: keep build output outside the checkout (which
-      # `actions/checkout` cleans), so the Mac acts as its own build cache.
-      - name: Persist build dir on self-hosted runner
-        if: runner.environment == 'self-hosted'
-        run: echo "CARGO_TARGET_DIR=$HOME/.cache/gha-viz-target" >> "$GITHUB_ENV"
       - uses: Swatinem/rust-cache@v2
-        if: runner.environment == 'github-hosted'
       - run: cargo build -p gha-desktop --locked
       - run: cargo test --workspace --locked
 
