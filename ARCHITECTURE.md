@@ -199,7 +199,7 @@ A file in a repo (for example `.github/pipelines.yml`) lists which workflows cha
 
 ### Mock pipeline
 
-The fixtures and demos come from a sleep-only mock pipeline in this repo (`.github/workflows/mock-*.yml`, plus one reusable workflow in `bojectify/gha-mock-shared-workflows`). It's modelled on a large monorepo deployment pipeline: brand lanes, sharded tests, four environments, two approval gates and about 116 jobs per run. Tests build their GitHub data with typed builders (`gha_core::testing`, behind the `test-support` feature) on the typed API models in `gha_core::github::actions`. Two real captures in `crates/core/tests/fixtures/`, saved with `scripts/capture-fixture.py`, are contract tests for those models. See [docs/mock-pipeline.md](docs/mock-pipeline.md).
+The fixtures and demos come from a sleep-only mock pipeline in this repo (`.github/workflows/mock-*.yml`, plus one reusable workflow in `bojectify/gha-mock-shared-workflows`). It's modelled on a large monorepo deployment pipeline: brand lanes, sharded tests, four environments, two approval gates and about 116 jobs per run. Tests build their GitHub data with typed builders (the `gha-core-testing` crate, a dev-dependency of `gha-core` only) on the typed API models in `gha_core::github::actions`. Two real captures in `crates/core/tests/fixtures/`, saved with `scripts/capture-fixture.py`, are contract tests for those models. See [docs/mock-pipeline.md](docs/mock-pipeline.md).
 
 ### Graph drawing
 

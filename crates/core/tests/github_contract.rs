@@ -26,6 +26,7 @@ fn happy_path_run() {
   assert_eq!(run.run_attempt, 1);
   assert_eq!(run.event, "workflow_dispatch");
   assert!(run.display_title.starts_with("Mock merge "));
+  assert_eq!(run.name, run.display_title, "a run's name is its run-name");
   assert_eq!(run.repository.full_name, "bojectify/gha-visualisation");
   assert_eq!(run.referenced_workflows.len(), 7);
 
@@ -38,7 +39,17 @@ fn happy_path_run() {
   assert_eq!(shared.len(), 1);
   assert_eq!(shared[0].owner, "bojectify");
   assert_eq!(shared[0].file, ".github/workflows/report.yml");
-  assert_eq!(shared[0].git_ref, "main");
+  assert_eq!(shared[0].uses_ref, "main");
+
+  // `ref` is the calling run's ref for every entry; local reusable workflows
+  // are pinned (after the `@`) to the run's own commit.
+  for r in &run.referenced_workflows {
+    assert_eq!(r.git_ref.as_deref(), Some("refs/heads/main"), "{}", r.path);
+    let loc = r.location().unwrap();
+    if loc.repo == "gha-visualisation" {
+      assert_eq!(loc.uses_ref, run.head_sha, "{}", r.path);
+    }
+  }
 }
 
 #[test]
@@ -98,6 +109,8 @@ fn rerun_attempts() {
   let run: WorkflowRun = load("merge-rerun/run.json");
   assert_eq!(run.run_attempt, 2);
   assert_eq!(run.conclusion, Some(Conclusion::Success));
+  // A re-run keeps the run's created_at but moves run_started_at on.
+  assert!(run.run_started_at.as_deref().unwrap() > run.created_at.as_str());
 
   let first: JobsPage = load("merge-rerun/jobs/attempt-1.json");
   assert_eq!(first.jobs.len(), 64);
@@ -110,6 +123,31 @@ fn rerun_attempts() {
   assert_eq!(
     failed,
     vec!["Test develop / e2e (basalt) / e2e (basalt, 3/8)"]
+  );
+
+  // Jobs skipped because something they need failed: reusable-workflow
+  // callers are listed once by the caller's name, and a skipped matrix job
+  // once with its name template unexpanded (twice here: preprod and prod).
+  let mut skipped: Vec<&str> = first
+    .jobs
+    .iter()
+    .filter(|j| j.conclusion == Some(Conclusion::Skipped))
+    .map(|j| j.name.as_str())
+    .collect();
+  skipped.sort();
+  assert_eq!(
+    skipped,
+    [
+      "Deploy preprod",
+      "Deploy prod",
+      "Deploy staging",
+      "Monitor preprod",
+      "Monitor prod",
+      "Monitor staging",
+      "Test staging",
+      "smoke (${{ matrix.brand }})",
+      "smoke (${{ matrix.brand }})",
+    ]
   );
 
   // A re-run attempt lists every job again, each with a new id and the new

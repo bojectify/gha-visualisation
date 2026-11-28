@@ -57,6 +57,9 @@ pub struct ReferencedWorkflow {
   /// `bojectify/gha-mock-shared-workflows/.github/workflows/report.yml@main`.
   pub path: String,
   pub sha: String,
+  /// GitHub's `ref`: the ref of the run that made the call (e.g.
+  /// `refs/heads/main`), **not** the ref written after the `@` in `uses:`
+  /// (that's [`WorkflowLocation::uses_ref`]).
   #[serde(rename = "ref", default)]
   pub git_ref: Option<String>,
 }
@@ -67,24 +70,26 @@ pub struct WorkflowLocation {
   pub owner: String,
   pub repo: String,
   pub file: String,
-  pub git_ref: String,
+  /// The ref after the `@` in `path`: what `uses:` pinned (a branch, tag or
+  /// SHA). Local reusable workflows are pinned to the run's own commit.
+  pub uses_ref: String,
 }
 
 impl ReferencedWorkflow {
   /// Splits `path` at the last `@` (a ref may contain `/`), then the location
   /// into owner, repo and file. `None` if any part is missing or empty.
   pub fn location(&self) -> Option<WorkflowLocation> {
-    let (location, git_ref) = self.path.rsplit_once('@')?;
+    let (location, uses_ref) = self.path.rsplit_once('@')?;
     let mut parts = location.splitn(3, '/');
     let (owner, repo, file) = (parts.next()?, parts.next()?, parts.next()?);
-    if [owner, repo, file, git_ref].iter().any(|s| s.is_empty()) {
+    if [owner, repo, file, uses_ref].iter().any(|s| s.is_empty()) {
       return None;
     }
     Some(WorkflowLocation {
       owner: owner.into(),
       repo: repo.into(),
       file: file.into(),
-      git_ref: git_ref.into(),
+      uses_ref: uses_ref.into(),
     })
   }
 }
@@ -235,20 +240,20 @@ mod tests {
         owner: "bojectify".into(),
         repo: "gha-visualisation".into(),
         file: ".github/workflows/mock-_e2e.yml".into(),
-        git_ref: "601cb91".into(),
+        uses_ref: "601cb91".into(),
       }
     );
     let shared =
       location("bojectify/gha-mock-shared-workflows/.github/workflows/report.yml@main").unwrap();
     assert_eq!(shared.repo, "gha-mock-shared-workflows");
-    assert_eq!(shared.git_ref, "main");
+    assert_eq!(shared.uses_ref, "main");
   }
 
   #[test]
   fn location_ref_with_slash() {
     let loc = location("o/r/.github/workflows/x.yml@refs/heads/feature/y").unwrap();
     assert_eq!(loc.file, ".github/workflows/x.yml");
-    assert_eq!(loc.git_ref, "refs/heads/feature/y");
+    assert_eq!(loc.uses_ref, "refs/heads/feature/y");
   }
 
   #[test]

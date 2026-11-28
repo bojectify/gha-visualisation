@@ -95,26 +95,27 @@ Each job has a key (what `fail` matches) and a duration in units.
 
 Tests in `gha-core` get GitHub Actions data in two ways.
 
-**Builders (most tests).** `gha_core::testing` builds runs, jobs, approvals and pages using the typed models in `gha_core::github::actions`, starting from realistic defaults:
+**Builders (most tests).** The `gha-core-testing` crate builds runs, jobs, approvals and pages using the typed models in `gha_core::github::actions`, starting from defaults and state shapes copied from real runs:
 
 ```rust
-use gha_core::testing::{job, mock_merge_job_names, pages, run, skipped_matrix_caller};
+use gha_core_testing::{job, mock_merge_job_names, pages, rerun_copy, run, skipped_matrix_caller};
 
 let failed = job("Test develop / e2e (basalt) / e2e (basalt, 3/8)").failed().attempt(2).build();
 let gated = job("Deploy prod / deploy (aurora) / apply").waiting().build();
-let skipped = skipped_matrix_caller("Test develop", "e2e (${{ matrix.brand }})");
+let skipped = skipped_matrix_caller("smoke (${{ matrix.brand }})");
+let unchanged = rerun_copy(&gated, 2); // how a job not re-run appears in attempt 2
 let names = mock_merge_job_names(&["aurora", "basalt", "cobalt"]); // the 116 real names
 ```
 
-- The builders are only compiled for tests, or with the `test-support` feature. They never reach the app or the mobile builds.
-- How to add a case is in the module doc (`crates/core/src/testing/mod.rs`). Ordinary states are builder methods. Anything GitHub does that you wouldn't guess gets a named function, linked to the real run that showed it.
+- `gha-core-testing` is a separate crate that only `gha-core`'s tests depend on, so the app and mobile builds can never link it.
+- How to add a case is in the crate doc (`crates/core-testing/src/lib.rs`). Ordinary states are builder methods. Anything GitHub does that you wouldn't guess gets a named function, linked to the real run that showed it.
 
-**Real captures (contract tests).** `crates/core/tests/fixtures/` holds two runs exactly as GitHub returned them, apart from redacted identities:
+**Real captures (contract tests).** `crates/core/tests/fixtures/` holds two runs as GitHub returned them, apart from redacted identities. Each attempt's jobs are saved as one document, with GitHub's pages of 100 merged:
 
 | Fixture | Run | Checks |
 |---|---|---|
-| `merge-happy-path` | Mock merge with defaults, both gates approved ([46156467562](https://github.com/bojectify/gha-visualisation/actions/runs/46156467562)) | The run, all 116 jobs, the approvals and the 8 workflow files at that commit deserialize into the typed models. `mock_merge_job_names` matches the real names |
-| `merge-rerun` | `fail=e2e/develop/basalt/3`, then "Re-run failed jobs" ([46156492446](https://github.com/bojectify/gha-visualisation/actions/runs/46156492446)) | What a re-run attempt contains: all 116 jobs again, with new ids and `run_attempt: 2`. Jobs that weren't re-run keep attempt 1's timestamps |
+| `merge-happy-path` | Mock merge with defaults, both gates approved ([46156467562](https://github.com/bojectify/gha-visualisation/actions/runs/46156467562)) | The run, all 116 jobs and the approvals deserialize into the typed models, and `mock_merge_job_names` matches the real names. The 8 workflow files at that commit are kept for #18 (YAML parsing) |
+| `merge-rerun` | `fail=e2e/develop/basalt/3`, then "Re-run failed jobs" ([46156492446](https://github.com/bojectify/gha-visualisation/actions/runs/46156492446)) | What a re-run looks like: attempt 1 lists 64 jobs (skipped callers once each); attempt 2 lists all 116, with new ids and `run_attempt: 2`, and jobs that weren't re-run keep attempt 1's timestamps |
 
 `tests/github_contract.rs` and `tests/builders.rs` use them. If GitHub changes a field we rely on, a contract test fails, and the fix is in `gha_core::github::actions`.
 
@@ -129,8 +130,10 @@ let names = mock_merge_job_names(&["aurora", "basalt", "cobalt"]); // the 116 re
 It needs a signed-in `gh`. To refresh, run the mock pipeline (see above) and capture:
 
 ```bash
-python3 -I scripts/capture-fixture.py <happy-path run URL> --name merge-happy-path --force
-python3 -I scripts/capture-fixture.py <re-run URL> --name merge-rerun --no-workflows --force
+python3 -I scripts/capture-fixture.py <happy-path run URL> --name merge-happy-path --force \
+  --covers "needs-fan-out-fan-in,static-matrix-include-exclude-comma,dynamic-matrix,matrix-name-expressions,jobs-without-name,nested-reusable-workflows,matrix-on-reusable-caller,cross-repo-reusable-workflow,approval-gate,skipped-job,duplicate-job-names,over-100-jobs"
+python3 -I scripts/capture-fixture.py <re-run URL> --name merge-rerun --no-workflows --force \
+  --covers "rerun-attempt,failed-attempt,approval-gate,over-100-jobs"
 ```
 
 Then update the expected values in the contract tests if the runs differ (run ids, the count of jobs that keep their timestamps).

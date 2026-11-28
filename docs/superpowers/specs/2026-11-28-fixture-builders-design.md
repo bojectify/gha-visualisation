@@ -1,6 +1,6 @@
 # Typed fixture builders (#65, PR #71): design
 
-Status: draft for approval · 2026-11-28 · Follows [the mock pipeline design](2026-11-28-mock-pipeline-design.md)
+Status: built (PR #71) · 2026-11-28 · **Changed in review:** the builders live in a separate `gha-core-testing` crate instead of a `test-support` feature, because Cargo's feature unification leaked the feature into `gha-ffi` in workspace-wide `--all-targets` builds · Follows [the mock pipeline design](2026-11-28-mock-pipeline-design.md)
 
 ## Why
 

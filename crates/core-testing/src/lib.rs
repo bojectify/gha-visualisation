@@ -38,12 +38,17 @@
 //! `docs/mock-pipeline.md`) and capture:
 //!
 //! ```text
-//! python3 -I scripts/capture-fixture.py <happy-path run URL> --name merge-happy-path --force
-//! python3 -I scripts/capture-fixture.py <re-run URL> --name merge-rerun --no-workflows --force
+//! python3 -I scripts/capture-fixture.py <happy-path run URL> --name merge-happy-path --force --covers …
+//! python3 -I scripts/capture-fixture.py <re-run URL> --name merge-rerun --no-workflows --force --covers …
 //! ```
+//!
+//! (The full `--covers` labels are in `docs/mock-pipeline.md`.) Then update
+//! the expected values in the contract tests if the new runs differ.
 
 mod actions;
 mod mock_merge;
 
-pub use actions::{JobBuilder, RunBuilder, approval, job, pages, run, skipped_matrix_caller};
+pub use actions::{
+  JobBuilder, RunBuilder, approval, job, pages, rerun_copy, run, skipped_matrix_caller,
+};
 pub use mock_merge::mock_merge_job_names;
