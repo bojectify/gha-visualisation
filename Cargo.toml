@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/core", "crates/desktop", "crates/ffi"]
+members = ["crates/core", "crates/core-testing", "crates/desktop", "crates/ffi"]
 default-members = ["crates/desktop"]
 
 [workspace.package]
@@ -12,6 +12,7 @@ publish = false
 
 [workspace.dependencies]
 gha-core = { path = "crates/core" }
+gha-core-testing = { path = "crates/core-testing" }
 
 # UI toolkit. Pinned exactly: each gpui-kit release pins its own GPUI snapshot
 # (`gpui-pre`), and upgrades are done deliberately, gpui-kit and GPUI together.

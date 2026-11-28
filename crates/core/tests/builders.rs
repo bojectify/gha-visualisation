@@ -1,9 +1,10 @@
-//! Tests for the test builders in `gha_core::testing`.
+//! Tests for the test builders in `gha_core_testing`, checked against the
+//! real captures in `tests/fixtures/`.
 
 use std::collections::HashSet;
 
 use gha_core::github::actions::{Conclusion, Job, JobsPage, Status};
-use gha_core::testing::{job, mock_merge_job_names, pages, run, skipped_matrix_caller};
+use gha_core_testing::{job, mock_merge_job_names, pages, run, skipped_matrix_caller};
 
 #[test]
 fn job_defaults() {

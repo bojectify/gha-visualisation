@@ -1,8 +1,7 @@
 //! Builders for GitHub Actions test data: runs, jobs, approvals and pages.
 //!
-//! Only compiled for tests (`cfg(test)`) or with the `test-support` feature,
-//! which `gha-core` turns on for its own integration tests. It never reaches
-//! a release build, `gha-desktop` or `gha-ffi`.
+//! A separate crate that `gha-core` takes only as a dev-dependency. Nothing
+//! else may depend on it, so `gha-desktop` and `gha-ffi` can never link it.
 //!
 //! # Writing a test
 //!
@@ -10,7 +9,7 @@
 //! about:
 //!
 //! ```
-//! use gha_core::testing::{job, pages, run};
+//! use gha_core_testing::{job, pages, run};
 //!
 //! let jobs = vec![
 //!   job("Plan").build(),
@@ -34,8 +33,8 @@
 //! # Real captures and refreshing them
 //!
 //! The defaults and quirks here are checked against two real captures in
-//! `crates/core/tests/fixtures/` by `tests/github_contract.rs` and
-//! `tests/builders.rs`. To refresh them, run the mock pipeline (see
+//! `crates/core/tests/fixtures/` by `crates/core/tests/github_contract.rs` and
+//! `crates/core/tests/builders.rs`. To refresh them, run the mock pipeline (see
 //! `docs/mock-pipeline.md`) and capture:
 //!
 //! ```text

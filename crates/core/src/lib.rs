@@ -5,8 +5,6 @@
 //! See `ARCHITECTURE.md` → "Shared Rust core with UniFFI bindings".
 
 pub mod github;
-#[cfg(any(test, feature = "test-support"))]
-pub mod testing;
 
 /// Human-readable product name, shared by every client.
 pub const APP_NAME: &str = "GHA Visualisation";

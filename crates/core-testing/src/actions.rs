@@ -1,9 +1,9 @@
-//! Builders for the types in [`crate::github::actions`]. Defaults are copied
+//! Builders for the types in [`gha_core::github::actions`]. Defaults are copied
 //! from the real mock pipeline capture (run 46156467562).
 
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use crate::github::actions::{
+use gha_core::github::actions::{
   Approval, Conclusion, EnvironmentRef, Job, JobsPage, ReferencedWorkflow, Repository, Status,
   Step, WorkflowRun,
 };
