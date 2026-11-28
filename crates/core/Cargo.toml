@@ -12,4 +12,13 @@ publish.workspace = true
 # Enforced by scripts/check-core-deps.sh.
 [dependencies]
 serde = { version = "1", features = ["derive"] }
+
+[features]
+# Test builders in `gha_core::testing`. Never enable this in a release build.
+test-support = []
+
+[dev-dependencies]
+# Turns on `test-support` for this crate's own integration tests.
+gha-core = { path = ".", features = ["test-support"] }
+# Only tests parse JSON so far; the GitHub client (#15) will move it to [dependencies].
 serde_json = "1"

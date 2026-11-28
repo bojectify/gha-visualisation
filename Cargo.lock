@@ -1879,6 +1879,7 @@ dependencies = [
 name = "gha-core"
 version = "0.1.0"
 dependencies = [
+ "gha-core",
  "serde",
  "serde_json",
 ]
