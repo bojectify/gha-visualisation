@@ -180,7 +180,10 @@ class FakeApi:
         if path not in self.responses:
             raise cf.GhError(f"HTTP 404: {path}")
         value = self.responses[path]
-        return value.next() if isinstance(value, Seq) else value
+        value = value.next() if isinstance(value, Seq) else value
+        if isinstance(value, Exception):
+            raise value
+        return value
 
     def get(self, path):
         return self._answer("get", path)
@@ -312,6 +315,40 @@ class WatchTest(unittest.TestCase):
         self.assertEqual(sleeps, [5, 5, 5])
 
 
+class WatchRetryTest(unittest.TestCase):
+    def test_watch_retries_transient_api_error(self):
+        doc = {"total_count": 1, "jobs": [job(1)]}
+        api = FakeApi({RUN_PATH: Seq(cf.GhError("HTTP 502"), fake_run()), jobs_path(1): [doc]})
+        sleeps = []
+        with tempfile.TemporaryDirectory() as tmp:
+            written = cf.watch(api, REF, pathlib.Path(tmp), interval=5, sleep=sleeps.append)
+        self.assertEqual(written, 1)
+        self.assertEqual(len(sleeps), 1)
+
+    def test_watch_gives_up_after_repeated_errors(self):
+        api = FakeApi({RUN_PATH: cf.GhError("HTTP 502")})
+        sleeps = []
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaises(cf.GhError):
+            cf.watch(api, REF, pathlib.Path(tmp), interval=5, sleep=sleeps.append)
+        self.assertEqual(len(sleeps), cf.WATCH_RETRIES)
+
+
+class RedactTrailersTest(unittest.TestCase):
+    def test_redact_commit_message_trailers(self):
+        message = (
+            "Fix the thing\n\nBody mentions nobody.\n\n"
+            "Co-authored-by: Real Name <real@example.com>\n"
+            "Signed-off-by: A B <a@b.c>"
+        )
+        out = cf.redact({"head_commit": {"message": message}})
+        self.assertEqual(
+            out["head_commit"]["message"],
+            "Fix the thing\n\nBody mentions nobody.\n\n"
+            "Co-authored-by: mock-user <mock-user@example.invalid>\n"
+            "Signed-off-by: mock-user <mock-user@example.invalid>",
+        )
+
+
 class MainTest(unittest.TestCase):
     URL = "https://github.com/bojectify/gha-visualisation/actions/runs/123"
 
@@ -341,6 +378,17 @@ class MainTest(unittest.TestCase):
         self.assertEqual(cf.main([self.URL, "--name", "fx", "--out", str(self.root), "--force"]), 0)
         self.assertFalse((existing / "old.json").exists())
         self.assertTrue((existing / "run.json").is_file())
+
+    def test_main_rejects_unsafe_names(self):
+        keep = self.root / "keep.json"
+        keep.write_text("{}")
+        for name in ("", ".", "..", "a/b", str(self.root)):
+            with self.subTest(name=name):
+                self.assertEqual(
+                    cf.main([self.URL, "--name", name, "--out", str(self.root), "--force"]), 2
+                )
+                self.assertTrue(keep.exists())
+        self.assertEqual(self.fake.calls, [])
 
     def test_main_bad_url_returns_2(self):
         self.assertEqual(cf.main(["https://example.com/x", "--name", "fx", "--out", str(self.root)]), 2)

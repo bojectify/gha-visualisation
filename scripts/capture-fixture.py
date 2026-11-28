@@ -45,6 +45,10 @@ from typing import Any, Callable, Protocol
 
 PLACEHOLDER_LOGIN = "mock-user"
 PLACEHOLDER_EMAIL = "mock-user@example.invalid"
+WATCH_RETRIES = 3  # consecutive failed polls tolerated by --watch before giving up
+
+_SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+_TRAILER = re.compile(r"(?im)^((?:co-authored-by|signed-off-by):[ \t]*).*$")
 
 _RUN_URL = re.compile(
     r"^https://github\.com/(?P<owner>[^/]+)/(?P<repo>[^/]+)/actions/runs/(?P<id>\d+)"
@@ -111,6 +115,10 @@ def _redact_in_place(value: Any) -> None:
         if "name" in value and "email" in value:
             value["name"] = PLACEHOLDER_LOGIN
             value["email"] = PLACEHOLDER_EMAIL
+        if isinstance(value.get("message"), str):
+            value["message"] = _TRAILER.sub(
+                rf"\1{PLACEHOLDER_LOGIN} <{PLACEHOLDER_EMAIL}>", value["message"]
+            )
         for child in value.values():
             _redact_in_place(child)
     elif isinstance(value, list):
@@ -209,12 +217,26 @@ def watch(
     interval: float,
     sleep: Callable[[float], None] = time.sleep,
 ) -> int:
-    """Poll until the run completes, writing a jobs snapshot whenever it changes."""
+    """Poll until the run completes, writing a jobs snapshot whenever it changes.
+
+    Up to WATCH_RETRIES failed polls in a row are retried after `interval`, so
+    one API blip doesn't lose the snapshots of a long run.
+    """
     written = 0
     last = None
+    failures = 0
     while True:
-        run = api.get(_run_path(ref))
-        doc = redact(fetch_jobs(api, ref, run["run_attempt"]))
+        try:
+            run = api.get(_run_path(ref))
+            doc = redact(fetch_jobs(api, ref, run["run_attempt"]))
+        except GhError as err:
+            failures += 1
+            if failures > WATCH_RETRIES:
+                raise
+            print(f"warning: poll failed ({err}); retrying", file=sys.stderr)
+            sleep(interval)
+            continue
+        failures = 0
         if doc != last:
             written += 1
             _write_json(out_dir / f"jobs/snapshots/{written:04d}.json", doc)
@@ -241,6 +263,12 @@ def main(argv: list[str]) -> int:
         ref = parse_run_url(args.run_url)
     except ValueError as err:
         print(f"error: {err}", file=sys.stderr)
+        return 2
+    if not _SAFE_NAME.match(args.name):
+        print(
+            f"error: --name must be a single directory name (letters, digits, . _ -), got {args.name!r}",
+            file=sys.stderr,
+        )
         return 2
     out_dir = pathlib.Path(args.out) / args.name
     if out_dir.exists():

@@ -19,9 +19,9 @@ Mock merge, in order:
 1. **Checks:** `Plan` (works out the brands), `check-skip-labels`, `Fetch dictionary keys` per brand, `lint`, `typecheck`, `unit`, and `Component tests` (8 Storybook shards).
 2. **develop:**
    - `Deploy develop`: `apply` → `verify` per brand;
-   - `Test develop`: e2e (8 shards per brand), Lighthouse per brand and profile, and a load test.
+   - `Test develop`: e2e (8 shards per brand), Lighthouse per brand and profile (a fixed matrix: it always covers all three brands), and a load test.
 3. **staging:** the same as develop, then `Monitor staging`. Its `Automatic rollback` is skipped unless monitoring fails.
-4. **preprod**, then **prod**, each behind an approval gate: `Deploy`, then `smoke` per brand, then `Monitor`.
+4. **preprod**, then **prod**, each behind an approval gate: `Deploy`, then `smoke` per brand, then `Monitor`, with its own `Automatic rollback` (skipped unless monitoring fails).
 5. **Report**, which always runs.
 
 Brands are `aurora`, `basalt` and `cobalt`. Environments are `mock-develop`, `mock-staging`, `mock-preprod` and `mock-prod`. Only `mock-preprod` and `mock-prod` need a reviewer.
@@ -50,7 +50,7 @@ Add `--ref <branch>` to run a branch's version of the workflow files. That only 
 | `scale` | `fixture` | `fixture`: 1 second per unit, a few minutes for a full run plus the time it waits at the gates. `demo`: 20 seconds per unit |
 | `randomise` | off | Each duration varies by about ±50% |
 | `fail` | empty | Comma-separated job keys (below) to fail. **First attempt only**, so "Re-run failed jobs" succeeds |
-| `brands` | `aurora,basalt,cobalt` | The brands for the dynamic matrices |
+| `brands` | `aurora,basalt,cobalt` | The brands for the dynamic matrices: dictionary, deploy, e2e and smoke. Lighthouse is a fixed matrix and always runs all three |
 | `skip` | empty | Simulated skip labels: any of `e2e`, `lighthouse`, `load` |
 
 Mock rollback takes `environment`, `sha` (the version to roll back to, shown in the run name), and `scale`, `randomise` and `fail`.
@@ -102,11 +102,13 @@ Each job has a key (what `fail` matches) and a duration in units.
 User identities are replaced with `mock-user`. It needs a signed-in `gh`.
 
 ```bash
-python3 -I scripts/capture-fixture.py <run URL> --name merge-happy-path --covers "approval gate,more than 100 jobs" --watch
+python3 -I scripts/capture-fixture.py <run URL> --name merge-happy-path --covers "Environment approval gate,More than 100 jobs" --watch
 ```
 
 - `--watch`: start it while the run is going. It saves a snapshot of the jobs list each time it changes (`jobs/snapshots/`), then captures the finished run.
-- `--force`: replace an existing fixture.
+- `--covers`: use the shape names from the "Shapes covered" table in the [design](superpowers/specs/2026-11-28-mock-pipeline-design.md#shapes-covered).
+- `--force`: replace an existing fixture. `--name` must be a single directory name.
+- Redaction covers user objects, git names and emails, and `Co-authored-by:` / `Signed-off-by:` lines in commit messages. Other free text (approval comments, branch names) is kept.
 - Tests: `python3 -I -m unittest discover -s scripts/tests -v`.
 
 The first fixtures, all at `scale=fixture`, from runs on `main`:
