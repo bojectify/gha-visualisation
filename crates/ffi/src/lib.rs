@@ -7,13 +7,13 @@
 
 /// Core version, exposed so the bindings have something to call from day one.
 pub fn core_version() -> String {
-    gha_core::version().to_owned()
+  gha_core::version().to_owned()
 }
 
 #[cfg(test)]
 mod tests {
-    #[test]
-    fn exposes_core_version() {
-        assert_eq!(super::core_version(), gha_core::version());
-    }
+  #[test]
+  fn exposes_core_version() {
+    assert_eq!(super::core_version(), gha_core::version());
+  }
 }
