@@ -7,8 +7,10 @@
 #   desktop-windows  hosted Windows   main, label, manual         build
 #   desktop-linux    hosted Linux     main, label, manual         build (release profile)
 #
-# "main" = push to main. "manual" = "Run workflow". Changes that only touch
-# docs (`*.md`) or `.mcp.json` skip CI entirely (paths-ignore).
+# "main" = push to main. "manual" = "Run workflow". Every PR runs `check` and
+# `deny`, even docs-only ones, because the ruleset on `main` requires both to
+# pass and a check that never runs would block the PR. Pushes to main that only
+# touch docs (`*.md`) or `.mcp.json` skip CI (paths-ignore).
 # "label" = the `ci:all-platforms` PR label. macOS is ~10x the price of Linux,
 # so it isn't built on every merge; day-to-day macOS coverage comes from local
 # development on a Mac. All jobs use GitHub-hosted runners.
@@ -22,7 +24,6 @@ name: CI
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
-    paths-ignore: ["**.md", ".mcp.json"]
   push:
     branches: [main]
     paths-ignore: ["**.md", ".mcp.json"]
