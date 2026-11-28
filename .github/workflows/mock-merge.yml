@@ -1,0 +1,18 @@
+# Placeholder for the mock pipeline (#65). It exists so this workflow's name is
+# on the default branch, which GitHub requires before a workflow can be started
+# by hand (workflow_dispatch), including from a feature branch with
+# `gh workflow run --ref <branch>`. It will be replaced by the full sleep-only
+# mock pipeline described in docs/superpowers/specs/2026-11-28-mock-pipeline-design.md.
+
+name: Mock merge
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "placeholder for #65"
