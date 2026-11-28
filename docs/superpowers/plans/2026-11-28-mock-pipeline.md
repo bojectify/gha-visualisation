@@ -330,6 +330,6 @@ Run every dispatch on `main` (`--ref main`), at `scale=fixture`, on a new branch
   - `merge-gate-cancelled` (cancel at the preprod gate, using `--watch`);
   - `merge-two-brands-skips` (`brands=aurora,cobalt`, `skip=e2e,lighthouse`);
   - `rollback-prod` (`mock-rollback.yml`, `environment=prod`, `sha=<Step 1's head_sha>`, with the owner approving).
-- [ ] **Step 6:** Check redaction across all fixtures: `grep -rlE "$(gh api user --jq '.login + "|" + (.id|tostring)')|@users.noreply" crates/core/tests/fixtures`. Expected: no output.
+- [ ] **Step 6:** Check redaction across all fixtures: `grep -rlE "$(gh api user --jq '.login + "|" + (.id|tostring)')|@users.noreply" crates/core/tests/fixtures`. Expected: no output. Then list every email address left: `grep -rhoE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]+' crates/core/tests/fixtures | sort -u`. Expected: only `mock-user@example.invalid` (plus addresses that are part of GitHub URLs, if any).
 - [ ] **Step 7:** Commit. With the owner's go-ahead, push and open the PR "First mock pipeline fixtures (#65)" with `Closes #65`.
 - [ ] **Step 8:** With the owner's go-ahead, rewrite #65's body to the new scope. Use the spec's "Docs and issues to update" for the details: this repo + one shared repo, a single merge pipeline started by hand, no thin callers or PR flow, the done-when list updated to match. Tick its boxes.
