@@ -166,7 +166,7 @@ Not drawn yet: comparing run attempts, mobile layouts.
 - **Token storage:** the user token and refresh token go in the OS secret store through the core's `SecretStore` trait: `keyring` on desktop (Keychain, Credential Manager, Secret Service), the iOS Keychain or the Android Keystore on mobile.
 - **Refresh:** goes through the Token Worker, because refreshing seems to need the client secret. Check this against the current GitHub docs: if refresh works without the secret, drop the Token Worker.
 - **Fallback:** turn off token expiry in the GitHub App settings. That removes the Token Worker but is less secure.
-- **Prototype shortcut:** borrow the token from `gh auth token`.
+- **Prototype shortcut:** borrow the token from `gh auth token`. It can't list GitHub App installations: `/user/installations` only accepts a GitHub App user token and returns `403` otherwise. So until sign-in exists, the repo list comes from `/user/repos`.
 
 ### Local storage (SQLite)
 
@@ -191,7 +191,7 @@ Logs are stored as files on disk, keyed by `job_id`.
   - Pipelines being watched while idle: every 15–30 seconds.
   - Everything else: every few minutes, or only when the user opens it.
 - **Reconciliation:** on start-up and on every socket reconnect, the app polls everything it's watching with ETags to catch any missed events.
-- Runs on GPUI's background executor and updates models, so views re-render only when something changed.
+- Runs on the core's own Tokio runtime (see [Notes on the core](#notes-on-the-core)), never on GPUI's executor, so mobile can use it too. It writes to SQLite and then sends a change event naming what changed. The desktop app turns those events into GPUI model updates, so views re-render only when something changed.
 
 ### Pipelines that span several workflows
 
