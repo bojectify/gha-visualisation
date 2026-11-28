@@ -197,6 +197,10 @@ Logs are stored as files on disk, keyed by `job_id`.
 
 A file in a repo (for example `.github/pipelines.yml`) lists which workflows chain together into one pipeline. Like a Concourse pipeline config, it's versioned and reviewed in the repo, and no server is needed to share it. The app also works out links on its own from `on: workflow_run` triggers.
 
+### Mock pipeline
+
+The fixtures and demos come from a sleep-only mock pipeline in this repo (`.github/workflows/mock-*.yml`, plus one reusable workflow in `bojectify/gha-mock-shared-workflows`). It's modelled on a large monorepo deployment pipeline: brand lanes, sharded tests, four environments, two approval gates and about 116 jobs per run. `scripts/capture-fixture.py` saves runs as redacted fixtures in `crates/core/tests/fixtures/`. See [docs/mock-pipeline.md](docs/mock-pipeline.md).
+
 ### Graph drawing
 
 GPUI provides low-level painting but no graph or node-layout widgets. Needed:
