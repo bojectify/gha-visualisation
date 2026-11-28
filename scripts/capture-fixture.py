@@ -24,7 +24,7 @@ Needs only the standard library and a signed-in `gh` CLI (>= 2.48).
 
 usage: python3 -I scripts/capture-fixture.py <run-url> --name NAME
            [--covers a,b] [--watch] [--interval 5]
-           [--out crates/core/tests/fixtures] [--force]
+           [--out crates/core/tests/fixtures] [--force] [--no-workflows]
 
 Exit status: 0 on success, 1 if a GitHub API call fails, 2 on a usage error
 (bad URL, or the fixture directory exists and --force wasn't given).
@@ -185,13 +185,14 @@ def capture(
     source_url: str,
     covers: list[str],
     captured_at: str,
+    include_workflows: bool = True,
 ) -> None:
     run = api.get(_run_path(ref))
     _write_json(out_dir / "run.json", redact(run))
     for attempt in range(1, run["run_attempt"] + 1):
         _write_json(out_dir / f"jobs/attempt-{attempt}.json", redact(fetch_jobs(api, ref, attempt)))
     _write_json(out_dir / "approvals.json", redact(api.get(f"{_run_path(ref)}/approvals")))
-    for wf in workflow_refs(run):
+    for wf in workflow_refs(run) if include_workflows else []:
         target = out_dir / wf.out_path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(api.get_raw(f"repos/{wf.owner}/{wf.repo}/contents/{wf.path}?ref={wf.sha}"))
@@ -205,6 +206,7 @@ def capture(
             "captured_at": captured_at,
             "covers": covers,
             "redacted": True,
+            "workflows_included": include_workflows,
         },
     )
 
@@ -257,6 +259,11 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--interval", type=float, default=5, help="seconds between --watch polls")
     parser.add_argument("--out", default="crates/core/tests/fixtures", help="parent directory for fixtures")
     parser.add_argument("--force", action="store_true", help="replace an existing fixture directory")
+    parser.add_argument(
+        "--no-workflows",
+        action="store_true",
+        help="don't save the workflow files (when another fixture already has them at the same commit)",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -289,6 +296,7 @@ def main(argv: list[str]) -> int:
             out_dir,
             source_url=args.run_url,
             covers=covers,
+            include_workflows=not args.no_workflows,
             captured_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         )
     except GhError as err:

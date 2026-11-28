@@ -10,5 +10,6 @@
     "approval-gate",
     "over-100-jobs"
   ],
-  "redacted": true
+  "redacted": true,
+  "workflows_included": false
 }
