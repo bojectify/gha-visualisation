@@ -191,3 +191,103 @@ jobs:
       randomise: ${{ inputs.randomise }}
       fail: ${{ inputs.fail }}
       environment: staging
+
+  # Gated: the `apply` jobs wait for a reviewer on mock-preprod. They reach the
+  # gate together, so one approval releases them all.
+  deploy-preprod:
+    name: Deploy preprod
+    needs: [plan, monitor-staging]
+    uses: ./.github/workflows/mock-_deploy.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: preprod
+      brands: ${{ needs.plan.outputs.brands }}
+
+  smoke-preprod:
+    name: smoke (${{ matrix.brand }})
+    needs: [plan, deploy-preprod]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: ${{ fromJSON(needs.plan.outputs.brands) }}
+    env: { KEY: "smoke/preprod/${{ matrix.brand }}", UNITS: 2 }
+    steps:
+      - *sleep
+
+  monitor-preprod:
+    name: Monitor preprod
+    needs: [smoke-preprod]
+    uses: ./.github/workflows/mock-_monitor.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: preprod
+
+  # Gated: the `apply` jobs wait for a reviewer on mock-prod. They reach the
+  # gate together, so one approval releases them all.
+  deploy-prod:
+    name: Deploy prod
+    needs: [plan, monitor-preprod]
+    uses: ./.github/workflows/mock-_deploy.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: prod
+      brands: ${{ needs.plan.outputs.brands }}
+
+  smoke-prod:
+    name: smoke (${{ matrix.brand }})
+    needs: [plan, deploy-prod]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: ${{ fromJSON(needs.plan.outputs.brands) }}
+    env: { KEY: "smoke/prod/${{ matrix.brand }}", UNITS: 2 }
+    steps:
+      - *sleep
+
+  monitor-prod:
+    name: Monitor prod
+    needs: [smoke-prod]
+    uses: ./.github/workflows/mock-_monitor.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: prod
+
+  # Pipeline reporting lives in a shared-workflows repo in the same org, as it
+  # often does in real organisations: the one cross-repo reusable workflow.
+  report:
+    name: Report
+    if: ${{ always() }}
+    needs:
+      - plan
+      - check-skip-labels
+      - dictionary
+      - lint
+      - typecheck
+      - unit
+      - component-tests
+      - deploy-develop
+      - test-develop
+      - deploy-staging
+      - test-staging
+      - monitor-staging
+      - deploy-preprod
+      - smoke-preprod
+      - monitor-preprod
+      - deploy-prod
+      - smoke-prod
+      - monitor-prod
+    uses: bojectify/gha-mock-shared-workflows/.github/workflows/report.yml@main
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
