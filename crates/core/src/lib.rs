@@ -4,6 +4,8 @@
 //! the SwiftUI / Compose mobile apps (via `gha-ffi`) share one implementation.
 //! See `ARCHITECTURE.md` → "Shared Rust core with UniFFI bindings".
 
+pub mod github;
+
 /// Human-readable product name, shared by every client.
 pub const APP_NAME: &str = "GHA Visualisation";
 

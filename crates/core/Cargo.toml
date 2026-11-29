@@ -11,3 +11,10 @@ publish.workspace = true
 # shared with the iOS and Android apps through `gha-ffi`.
 # Enforced by scripts/check-core-deps.sh.
 [dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+# Test builders (a separate crate, so app builds can never link them).
+gha-core-testing.workspace = true
+# Only tests parse JSON so far; the GitHub client (#15) will move it to [dependencies].
+serde_json = "1"

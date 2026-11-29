@@ -1,0 +1,293 @@
+# Mock merge pipeline (#65): a sleep-only stand-in for a large monorepo
+# deployment pipeline, used for GHA Visualisation's fixtures and demos.
+# Nothing is built, tested or deployed: every job sleeps for its "units"
+# (1 s each at scale=fixture, 20 s at scale=demo), then succeeds, unless its
+# key is listed in the `fail` input. How to run it and the list of job keys:
+# docs/mock-pipeline.md. Design: docs/superpowers/specs/2026-11-28-mock-pipeline-design.md.
+#
+# The same sleep step is repeated in every job (a YAML anchor within each
+# file; anchors can't cross files).
+
+name: Mock merge
+run-name: Mock merge ${{ github.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: "fixture (1 s per unit) or demo (20 s per unit)"
+        type: choice
+        options: [fixture, demo]
+        default: fixture
+      randomise:
+        description: "Vary each duration by about ±50%"
+        type: boolean
+        default: false
+      fail:
+        description: "Comma-separated job keys to fail on attempt 1 (e.g. e2e/develop/basalt/3)"
+        type: string
+        default: ""
+      brands:
+        description: "Comma-separated brands (the dynamic matrix)"
+        type: string
+        default: aurora,basalt,cobalt
+      skip:
+        description: "Simulated skip labels: any of e2e, lighthouse, load"
+        type: string
+        default: ""
+
+permissions: {}
+
+env:
+  SCALE: ${{ inputs.scale }}
+  RANDOMISE: ${{ inputs.randomise }}
+  FAIL: ${{ inputs.fail }}
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    outputs:
+      brands: ${{ steps.plan.outputs.brands }}
+    env: { KEY: plan, UNITS: 1, BRANDS: "${{ inputs.brands }}" }
+    steps:
+      - id: plan
+        name: Work out brands
+        shell: bash
+        run: |
+          brands=$(jq -cn --arg b "$BRANDS" '$b | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0))')
+          if [ "$brands" = "[]" ]; then
+            echo "::error::brands input is empty"
+            exit 1
+          fi
+          echo "brands=$brands" >> "$GITHUB_OUTPUT"
+      - &sleep
+        name: Run
+        shell: bash
+        run: |
+          case "$SCALE" in demo) per=20 ;; *) per=1 ;; esac
+          secs=$(( UNITS * per ))
+          if [ "$RANDOMISE" = "true" ]; then secs=$(( secs * (50 + RANDOM % 101) / 100 )); fi
+          echo "mock job $KEY: sleeping ${secs}s"
+          sleep "$secs"
+          if [ "$GITHUB_RUN_ATTEMPT" = "1" ] && [[ ",${FAIL// /}," == *",$KEY,"* ]]; then
+            echo "::error::mock job $KEY failed on request (fail input)"
+            exit 1
+          fi
+
+  check-skip-labels:
+    runs-on: ubuntu-latest
+    outputs:
+      e2e: ${{ steps.labels.outputs.e2e }}
+      lighthouse: ${{ steps.labels.outputs.lighthouse }}
+      load: ${{ steps.labels.outputs.load }}
+    env: { KEY: check-skip-labels, UNITS: 1, SKIP: "${{ inputs.skip }}" }
+    steps:
+      - id: labels
+        name: Read skip labels
+        shell: bash
+        run: |
+          for word in e2e lighthouse load; do
+            if [[ ",${SKIP// /}," == *",$word,"* ]]; then value=true; else value=false; fi
+            echo "$word=$value" >> "$GITHUB_OUTPUT"
+          done
+      - *sleep
+
+  dictionary:
+    name: Fetch dictionary keys (${{ matrix.brand }})
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: ${{ fromJSON(needs.plan.outputs.brands) }}
+    env: { KEY: "dictionary/${{ matrix.brand }}", UNITS: 2 }
+    steps:
+      - *sleep
+
+  lint:
+    runs-on: ubuntu-latest
+    env: { KEY: lint, UNITS: 3 }
+    steps:
+      - *sleep
+
+  typecheck:
+    runs-on: ubuntu-latest
+    env: { KEY: typecheck, UNITS: 3 }
+    steps:
+      - *sleep
+
+  unit:
+    runs-on: ubuntu-latest
+    env: { KEY: unit, UNITS: 5 }
+    steps:
+      - *sleep
+
+  component-tests:
+    name: Component tests
+    needs: plan
+    uses: ./.github/workflows/mock-_component-tests.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+
+  deploy-develop:
+    name: Deploy develop
+    needs: [plan, check-skip-labels, dictionary, lint, typecheck, unit, component-tests]
+    uses: ./.github/workflows/mock-_deploy.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: develop
+      brands: ${{ needs.plan.outputs.brands }}
+
+  test-develop:
+    name: Test develop
+    needs: [plan, check-skip-labels, deploy-develop]
+    uses: ./.github/workflows/mock-_env-tests.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: develop
+      brands: ${{ needs.plan.outputs.brands }}
+      skip_e2e: ${{ needs.check-skip-labels.outputs.e2e == 'true' }}
+      skip_lighthouse: ${{ needs.check-skip-labels.outputs.lighthouse == 'true' }}
+      skip_load: ${{ needs.check-skip-labels.outputs.load == 'true' }}
+
+  deploy-staging:
+    name: Deploy staging
+    needs: [plan, test-develop]
+    uses: ./.github/workflows/mock-_deploy.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: staging
+      brands: ${{ needs.plan.outputs.brands }}
+
+  test-staging:
+    name: Test staging
+    needs: [plan, check-skip-labels, deploy-staging]
+    uses: ./.github/workflows/mock-_env-tests.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: staging
+      brands: ${{ needs.plan.outputs.brands }}
+      skip_e2e: ${{ needs.check-skip-labels.outputs.e2e == 'true' }}
+      skip_lighthouse: ${{ needs.check-skip-labels.outputs.lighthouse == 'true' }}
+      skip_load: ${{ needs.check-skip-labels.outputs.load == 'true' }}
+
+  monitor-staging:
+    name: Monitor staging
+    needs: [test-staging]
+    uses: ./.github/workflows/mock-_monitor.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: staging
+
+  # Gated: the `apply` jobs wait for a reviewer on mock-preprod. They reach the
+  # gate together, so one approval releases them all.
+  deploy-preprod:
+    name: Deploy preprod
+    needs: [plan, monitor-staging]
+    uses: ./.github/workflows/mock-_deploy.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: preprod
+      brands: ${{ needs.plan.outputs.brands }}
+
+  smoke-preprod:
+    name: smoke (${{ matrix.brand }})
+    needs: [plan, deploy-preprod]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: ${{ fromJSON(needs.plan.outputs.brands) }}
+    env: { KEY: "smoke/preprod/${{ matrix.brand }}", UNITS: 2 }
+    steps:
+      - *sleep
+
+  monitor-preprod:
+    name: Monitor preprod
+    needs: [smoke-preprod]
+    uses: ./.github/workflows/mock-_monitor.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: preprod
+
+  # Gated: the `apply` jobs wait for a reviewer on mock-prod. They reach the
+  # gate together, so one approval releases them all.
+  deploy-prod:
+    name: Deploy prod
+    needs: [plan, monitor-preprod]
+    uses: ./.github/workflows/mock-_deploy.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: prod
+      brands: ${{ needs.plan.outputs.brands }}
+
+  smoke-prod:
+    name: smoke (${{ matrix.brand }})
+    needs: [plan, deploy-prod]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: ${{ fromJSON(needs.plan.outputs.brands) }}
+    env: { KEY: "smoke/prod/${{ matrix.brand }}", UNITS: 2 }
+    steps:
+      - *sleep
+
+  monitor-prod:
+    name: Monitor prod
+    needs: [smoke-prod]
+    uses: ./.github/workflows/mock-_monitor.yml
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}
+      environment: prod
+
+  # Pipeline reporting lives in a shared-workflows repo in the same org, as it
+  # often does in real organisations: the one cross-repo reusable workflow.
+  report:
+    name: Report
+    if: ${{ always() }}
+    needs:
+      - plan
+      - check-skip-labels
+      - dictionary
+      - lint
+      - typecheck
+      - unit
+      - component-tests
+      - deploy-develop
+      - test-develop
+      - deploy-staging
+      - test-staging
+      - monitor-staging
+      - deploy-preprod
+      - smoke-preprod
+      - monitor-preprod
+      - deploy-prod
+      - smoke-prod
+      - monitor-prod
+    uses: bojectify/gha-mock-shared-workflows/.github/workflows/report.yml@main
+    with:
+      scale: ${{ inputs.scale }}
+      randomise: ${{ inputs.randomise }}
+      fail: ${{ inputs.fail }}

@@ -288,6 +288,22 @@ class CaptureTest(unittest.TestCase):
         self.assertEqual(fixture["run_id"], 123)
         self.assertTrue((self.out / "run.json").read_text().endswith("}\n"))
 
+    def test_capture_no_workflows_skips_files(self):
+        api = FakeApi(full_responses(fake_run()))
+        cf.capture(
+            api,
+            REF,
+            self.out,
+            source_url="https://github.com/bojectify/gha-visualisation/actions/runs/123",
+            covers=[],
+            captured_at="2026-11-28T12:00:00Z",
+            include_workflows=False,
+        )
+        self.assertFalse((self.out / "workflows").exists())
+        self.assertEqual([c for c in api.calls if c[0] == "raw"], [])
+        self.assertIs(read_json(self.out / "fixture.json")["workflows_included"], False)
+        self.assertTrue((self.out / "run.json").is_file())
+
     def test_capture_in_progress_records_status(self):
         self.capture(fake_run(status="in_progress"))
         self.assertEqual(read_json(self.out / "fixture.json")["run_status"], "in_progress")
@@ -389,6 +405,12 @@ class MainTest(unittest.TestCase):
                 )
                 self.assertTrue(keep.exists())
         self.assertEqual(self.fake.calls, [])
+
+    def test_main_no_workflows_flag(self):
+        self.assertEqual(
+            cf.main([self.URL, "--name", "fx", "--out", str(self.root), "--no-workflows"]), 0
+        )
+        self.assertFalse((self.root / "fx" / "workflows").exists())
 
     def test_main_bad_url_returns_2(self):
         self.assertEqual(cf.main(["https://example.com/x", "--name", "fx", "--out", str(self.root)]), 2)

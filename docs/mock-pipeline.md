@@ -91,37 +91,59 @@ Each job has a key (what `fail` matches) and a duration in units.
 - **A skipped matrix caller** shows up once, with its name unexpanded: `Test develop / e2e (${{ matrix.brand }})` (with `skip=e2e`).
 - **A matrix with `exclude` and `include`:** Lighthouse has no `cobalt, desktop` job, and has an extra `aurora, tablet` one.
 
-## Capturing fixtures
+## Test data: typed builders and two real captures
 
-`scripts/capture-fixture.py` saves a run for offline tests in `crates/core/tests/fixtures/<name>/`:
+Tests in `gha-core` get GitHub Actions data in two ways.
+
+**Builders (most tests).** The `gha-core-testing` crate builds runs, jobs, approvals and pages using the typed models in `gha_core::github::actions`, starting from defaults and state shapes copied from real runs:
+
+```rust
+use gha_core_testing::{job, mock_merge_job_names, pages, rerun_copy, run, skipped_matrix_caller};
+
+let failed = job("Test develop / e2e (basalt) / e2e (basalt, 3/8)").failed().attempt(2).build();
+let gated = job("Deploy prod / deploy (aurora) / apply").waiting().build();
+let skipped = skipped_matrix_caller("smoke (${{ matrix.brand }})");
+let unchanged = rerun_copy(&gated, 2); // how a job not re-run appears in attempt 2
+let names = mock_merge_job_names(&["aurora", "basalt", "cobalt"]); // the 116 real names
+```
+
+- `gha-core-testing` is a separate crate that only `gha-core`'s tests depend on, so the app and mobile builds can never link it.
+- How to add a case is in the crate doc (`crates/core-testing/src/lib.rs`). Ordinary states are builder methods. Anything GitHub does that you wouldn't guess gets a named function, linked to the real run that showed it.
+
+**Real captures (contract tests).** `crates/core/tests/fixtures/` holds two runs as GitHub returned them, apart from redacted identities. Each attempt's jobs are saved as one document, with GitHub's pages of 100 merged:
+
+| Fixture | Run | Checks |
+|---|---|---|
+| `merge-happy-path` | Mock merge with defaults, both gates approved ([46156467562](https://github.com/bojectify/gha-visualisation/actions/runs/46156467562)) | The run, all 116 jobs and the approvals deserialize into the typed models, and `mock_merge_job_names` matches the real names. The 8 workflow files at that commit are kept for #18 (YAML parsing) |
+| `merge-rerun` | `fail=e2e/develop/basalt/3`, then "Re-run failed jobs" ([46156492446](https://github.com/bojectify/gha-visualisation/actions/runs/46156492446)) | What a re-run looks like: attempt 1 lists 64 jobs (skipped callers once each); attempt 2 lists all 116, with new ids and `run_attempt: 2`, and jobs that weren't re-run keep attempt 1's timestamps |
+
+`tests/github_contract.rs` and `tests/builders.rs` use them. If GitHub changes a field we rely on, a contract test fails, and the fix is in `gha_core::github::actions`.
+
+### Refreshing the captures
+
+`scripts/capture-fixture.py` saves a run into `crates/core/tests/fixtures/<name>/`:
 - the run;
 - its jobs, for every attempt, with all pages merged;
 - the workflow files at the commit that ran, including the cross-repo one;
 - the approvals.
 
-User identities are replaced with `mock-user`. It needs a signed-in `gh`.
+It needs a signed-in `gh`. To refresh, run the mock pipeline (see above) and capture:
 
 ```bash
-python3 -I scripts/capture-fixture.py <run URL> --name merge-happy-path --covers "Environment approval gate,More than 100 jobs" --watch
+python3 -I scripts/capture-fixture.py <happy-path run URL> --name merge-happy-path --force \
+  --covers "needs-fan-out-fan-in,static-matrix-include-exclude-comma,dynamic-matrix,matrix-name-expressions,jobs-without-name,nested-reusable-workflows,matrix-on-reusable-caller,cross-repo-reusable-workflow,approval-gate,skipped-job,duplicate-job-names,over-100-jobs"
+python3 -I scripts/capture-fixture.py <re-run URL> --name merge-rerun --no-workflows --force \
+  --covers "rerun-attempt,failed-attempt,approval-gate,over-100-jobs"
 ```
 
-- `--watch`: start it while the run is going. It saves a snapshot of the jobs list each time it changes (`jobs/snapshots/`), then captures the finished run.
-- `--covers`: use the shape names from the "Shapes covered" table in the [design](superpowers/specs/2026-11-28-mock-pipeline-design.md#shapes-covered).
-- `--force`: replace an existing fixture. `--name` must be a single directory name.
+Then update the expected values in the contract tests if the runs differ (run ids, the count of jobs that keep their timestamps).
+
+- `--no-workflows` skips the workflow files, for a fixture whose commit another fixture already covers.
+- `--force` replaces an existing fixture. `--name` must be a single directory name.
+- `--watch` saves a snapshot of the jobs list each time it changes while the run is going (`jobs/snapshots/`). That's useful for investigating, but snapshots aren't committed: tests build in-progress states with the builders.
+- `--covers` records labels in `fixture.json` for the shapes a fixture covers, e.g. `approval-gate,over-100-jobs`. The labels in use are:
+  `needs-fan-out-fan-in`, `static-matrix-include-exclude-comma`, `dynamic-matrix`, `matrix-name-expressions`, `jobs-without-name`, `nested-reusable-workflows`, `matrix-on-reusable-caller`, `cross-repo-reusable-workflow`, `approval-gate`, `skipped-job`, `skipped-reusable-caller`, `duplicate-job-names`, `workflow-run-chain`, `over-100-jobs`, `failed-attempt`, `cancelled-run`, `rerun-attempt`, `manual-dispatch-sha-in-run-name`.
 - Redaction covers user objects, git names and emails, and `Co-authored-by:` / `Signed-off-by:` lines in commit messages. Other free text (approval comments, branch names) is kept.
-- Tests: `python3 -I -m unittest discover -s scripts/tests -v`.
+- The script's own tests: `python3 -I -m unittest discover -s scripts/tests -v`.
 
-The first fixtures, all at `scale=fixture`, from runs on `main`:
-
-| Fixture | How |
-|---|---|
-| `merge-happy-path` | Defaults, both gates approved, `--watch` |
-| `after-merge` | The Mock after merge run that follows it |
-| `merge-failed-shard` | `fail=e2e/develop/basalt/3` |
-| `merge-rerun` | "Re-run failed jobs" on that run, gates approved |
-| `merge-auto-rollback` | `fail=monitor/staging` |
-| `merge-gate-cancelled` | Cancelled while waiting at the preprod gate, `--watch` |
-| `merge-two-brands-skips` | `brands=aurora,cobalt`, `skip=e2e,lighthouse` |
-| `rollback-prod` | Mock rollback, `environment=prod`, the happy path's SHA, approved |
-
-Not covered by a real run: the `404` when the GitHub App isn't installed on the shared repo. A public repo's workflow can always be read, so that fixture is written by hand.
+Not covered by a real run: the `404` when the GitHub App isn't installed on the shared repo. A public repo's workflow can always be read, so that case is built by hand when #18 needs it.

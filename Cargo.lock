@@ -1878,6 +1878,18 @@ dependencies = [
 [[package]]
 name = "gha-core"
 version = "0.1.0"
+dependencies = [
+ "gha-core-testing",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "gha-core-testing"
+version = "0.1.0"
+dependencies = [
+ "gha-core",
+]
 
 [[package]]
 name = "gha-desktop"
