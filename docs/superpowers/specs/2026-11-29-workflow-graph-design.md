@@ -1,6 +1,6 @@
 # Workflow YAML → job graph (#18): design
 
-Status: approved · 2026-11-29 · Epic #13 · Follows [the fixture builders design](2026-11-28-fixture-builders-design.md)
+Status: approved · built (PR #74) · 2026-11-29 · Epic #13 · Follows [the fixture builders design](2026-11-28-fixture-builders-design.md)
 
 ## Why
 
