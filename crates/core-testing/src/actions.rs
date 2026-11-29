@@ -256,6 +256,12 @@ impl RunBuilder {
     self
   }
 
+  /// Sets the workflow file the run executed, e.g. `.github/workflows/mock-rollback.yml`.
+  pub fn path(mut self, path: &str) -> Self {
+    self.run.path = path.into();
+    self
+  }
+
   /// Adds a `referenced_workflows` entry. `path_at_ref` is
   /// `{owner}/{repo}/{file}@{ref}`, as GitHub writes it. Its `ref` is the
   /// run's own branch (`refs/heads/main`), as in the real capture.

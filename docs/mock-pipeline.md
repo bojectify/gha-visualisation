@@ -114,10 +114,12 @@ let names = mock_merge_job_names(&["aurora", "basalt", "cobalt"]); // the 116 re
 
 | Fixture | Run | Checks |
 |---|---|---|
-| `merge-happy-path` | Mock merge with defaults, both gates approved ([46156467562](https://github.com/bojectify/gha-visualisation/actions/runs/46156467562)) | The run, all 116 jobs and the approvals deserialize into the typed models, and `mock_merge_job_names` matches the real names. The 8 workflow files at that commit are kept for #18 (YAML parsing) |
+| `merge-happy-path` | Mock merge with defaults, both gates approved ([46156467562](https://github.com/bojectify/gha-visualisation/actions/runs/46156467562)) | The run, all 116 jobs and the approvals deserialize into the typed models, and `mock_merge_job_names` matches the real names. The 8 workflow files at that commit build the full job graph in `tests/workflow_graph.rs` (#18) |
 | `merge-rerun` | `fail=e2e/develop/basalt/3`, then "Re-run failed jobs" ([46156492446](https://github.com/bojectify/gha-visualisation/actions/runs/46156492446)) | What a re-run looks like: attempt 1 lists 64 jobs (skipped callers once each); attempt 2 lists all 116, with new ids and `run_attempt: 2`, and jobs that weren't re-run keep attempt 1's timestamps |
 
 `tests/github_contract.rs` and `tests/builders.rs` use them. If GitHub changes a field we rely on, a contract test fails, and the fix is in `gha_core::github::actions`.
+
+`tests/workflow_graph.rs` builds the workflow graph from the captured files, and also from the repo's own `.github/workflows/mock-*.yml`, so a change to a mock file that the parser can't read fails CI.
 
 ### Refreshing the captures
 
