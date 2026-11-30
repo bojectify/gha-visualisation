@@ -14,7 +14,7 @@ A desktop app (Rust + GPUI) that shows GitHub Actions runs as a Concourse-style 
 
 | Constraint | What it means for the design |
 |---|---|
-| The jobs API doesn't return `needs:` edges | Parse the workflow YAML at the run's `head_sha` to build the graph, then overlay job status from the API |
+| The jobs API doesn't return `needs:` edges | Parse the workflow YAML at the run's `head_sha` to build the graph, then overlay job status from the API. Called reusable workflows are read at the `sha` in the run's `referenced_workflows`, never at the `@ref` written in `uses:` (a `@main` moves) |
 | Jobs that haven't been scheduled yet (blocked on `needs`, or matrices built from another job's outputs) may not appear in the jobs API | Draw the static graph from the YAML and attach API jobs to it as they appear |
 | Matrix jobs are named like `build (ubuntu-latest, 20)`; reusable workflow jobs like `caller / inner` | Match API job names back to YAML job ids |
 | No webhook for step changes | Poll `/runs/{id}/jobs` while a job is in progress |
@@ -172,7 +172,7 @@ Not drawn yet: comparing run attempts, mobile layouts.
 
 | Table | Key | Notes |
 |---|---|---|
-| `workflow_defs` | `(repo_id, path, sha)` | Parsed YAML and the graph built from it. Never changes, so cache it forever |
+| `workflow_defs` | `(repo_id, path, sha)` | Parsed YAML, per file. Never changes, so cache it forever. The graph is rebuilt for each run from these files, because two runs on one commit can call different commits of a `@main` workflow |
 | `runs` | `run_id, attempt` | Status, conclusion, `head_sha`, event, timestamps |
 | `jobs` | `job_id` | Linked to its graph node (matrix/reusable name matching), status, runner |
 | `steps` | `(job_id, number)` | Status, conclusion, timestamps |
@@ -200,6 +200,18 @@ A file in a repo (for example `.github/pipelines.yml`) lists which workflows cha
 ### Mock pipeline
 
 The fixtures and demos come from a sleep-only mock pipeline in this repo (`.github/workflows/mock-*.yml`, plus one reusable workflow in `bojectify/gha-mock-shared-workflows`). It's modelled on a large monorepo deployment pipeline: brand lanes, sharded tests, four environments, two approval gates and about 116 jobs per run. Tests build their GitHub data with typed builders (the `gha-core-testing` crate, a dev-dependency of `gha-core` only) on the typed API models in `gha_core::github::actions`. Two real captures in `crates/core/tests/fixtures/`, saved with `scripts/capture-fixture.py`, are contract tests for those models. See [docs/mock-pipeline.md](docs/mock-pipeline.md).
+
+### Workflow graph
+
+The graph comes from the workflow files at the commits the run used: the run's own file at `head_sha`, plus every reusable workflow in `referenced_workflows` at its recorded `sha`. Files are read through a `Source` trait ("this file at this SHA"). It has an in-memory version for tests and fixture mode, and a GitHub version on the REST client. Parsing uses `serde-saphyr`, which resolves YAML anchors and is built not to panic.
+
+- **Nodes:** one per YAML job, with an id made of YAML job ids (`test-develop/e2e/shard`), never display names.
+- **Edges:** come from `needs:`.
+- **Calls:** a call to a reusable workflow is a group holding that file's graph. A file that can't be read becomes one unresolved node, and the rest of the run still draws.
+- **Matrices:** stay on their node. Written-out matrices are expanded with GitHub's `include`/`exclude` rules. Ones from an expression are marked "only known at run time".
+- **Inputs:** plain `${{ inputs.x }}` values are filled in, in names and environments, so each environment's gate reads its own name.
+
+Design: [docs/superpowers/specs/2026-11-29-workflow-graph-design.md](docs/superpowers/specs/2026-11-29-workflow-graph-design.md).
 
 ### Graph drawing
 

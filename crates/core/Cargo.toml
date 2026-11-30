@@ -12,9 +12,17 @@ publish.workspace = true
 # Enforced by scripts/check-core-deps.sh.
 [dependencies]
 serde = { version = "1", features = ["derive"] }
+# Workflow YAML (#18). Pinned to 2.x; 3.0 is in release candidate.
+serde-saphyr = { version = "2.2", default-features = false, features = ["deserialize"] }
+# Keeps `jobs` and matrix keys in file order.
+indexmap = { version = "2", features = ["serde"] }
+# `join_all` for fetching workflow files concurrently. No runtime.
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
 
 [dev-dependencies]
 # Test builders (a separate crate, so app builds can never link them).
 gha-core-testing.workspace = true
 # Only tests parse JSON so far; the GitHub client (#15) will move it to [dependencies].
 serde_json = "1"
+# Runs the async workflow loader in tests.
+pollster = "0.4"

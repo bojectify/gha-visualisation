@@ -76,10 +76,16 @@ pub struct WorkflowLocation {
 }
 
 impl ReferencedWorkflow {
-  /// Splits `path` at the last `@` (a ref may contain `/`), then the location
-  /// into owner, repo and file. `None` if any part is missing or empty.
+  /// Splits `path` at the first `@` after `.yml`/`.yaml` (a ref may contain
+  /// `/` and `@`, e.g. `dependabot/npm_and_yarn/@types/node-20`), then the
+  /// location into owner, repo and file. `None` if any part is missing or
+  /// empty.
   pub fn location(&self) -> Option<WorkflowLocation> {
-    let (location, uses_ref) = self.path.rsplit_once('@')?;
+    let split = [".yml@", ".yaml@"]
+      .iter()
+      .filter_map(|ext| self.path.find(ext).map(|i| i + ext.len() - 1))
+      .min()?;
+    let (location, uses_ref) = (&self.path[..split], &self.path[split + 1..]);
     let mut parts = location.splitn(3, '/');
     let (owner, repo, file) = (parts.next()?, parts.next()?, parts.next()?);
     if [owner, repo, file, uses_ref].iter().any(|s| s.is_empty()) {
@@ -254,6 +260,19 @@ mod tests {
     let loc = location("o/r/.github/workflows/x.yml@refs/heads/feature/y").unwrap();
     assert_eq!(loc.file, ".github/workflows/x.yml");
     assert_eq!(loc.uses_ref, "refs/heads/feature/y");
+  }
+
+  #[test]
+  fn location_ref_with_at_sign() {
+    let loc =
+      location("o/r/.github/workflows/x.yml@dependabot/npm_and_yarn/@types/node-20").unwrap();
+    assert_eq!(loc.file, ".github/workflows/x.yml");
+    assert_eq!(loc.uses_ref, "dependabot/npm_and_yarn/@types/node-20");
+    let yaml = location("o/r/.github/workflows/x.yaml@v1@x").unwrap();
+    assert_eq!(
+      (yaml.file.as_str(), yaml.uses_ref.as_str()),
+      (".github/workflows/x.yaml", "v1@x")
+    );
   }
 
   #[test]
